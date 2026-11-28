@@ -27,7 +27,7 @@ function MyPage(props) {
     if (props.user !== null && props.user !== undefined) {
       getAchievements();
     }
-  }, []);
+  }, [props.user]);
 
   if (props.user === null || props.user === undefined) {
     return <p>ログインしてください</p>;
