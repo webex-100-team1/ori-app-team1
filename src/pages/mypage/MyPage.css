@@ -1,9 +1,74 @@
 .mypage {
-  padding: 20px;
+  padding: 30px;
+  background-color: #f8fff0;
+  min-height: 100vh;
   text-align: center;
 }
 
-.mypage h2 {
-  font-size: 24px;
+/* マイページのタイトル */
+.mypage-title {
+  border: 3px solid #9acd32;
+  border-radius: 12px;
+  background-color: #f0ffd9;
+  padding: 20px;
   margin-bottom: 20px;
+  font-size: 28px;
+}
+
+/* 〇〇さんのマイページ */
+.mypage-user {
+  border: 3px solid #9acd32;
+  border-radius: 12px;
+  background-color: #ffffff;
+  padding: 20px;
+  margin-bottom: 30px;
+  font-size: 22px;
+}
+
+/* 獲得した実績の見出し */
+.achievements-title {
+  border: 3px solid #9acd32;
+  border-radius: 12px;
+  background-color: #f0ffd9;
+  padding: 15px;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+/* 実績を1件ずつ囲む */
+.achievement-item {
+  border: 2px solid #9acd32;
+  border-radius: 10px;
+  background-color: #ffffff;
+  padding: 15px;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+/* 実績の名前 */
+.achievement-name {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* 実績の開放日時 */
+.achievement-date {
+  font-size: 14px;
+  color: #666666;
+}
+
+/* 一覧に戻るリンク */
+.mypage-back {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 25px;
+  background-color: #9acd32;
+  color: #243300;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.mypage-back:hover {
+  background-color: #86b82b;
 }
