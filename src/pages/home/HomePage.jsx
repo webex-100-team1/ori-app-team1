@@ -5,6 +5,7 @@ import "./HomePage.css";
 
 const modes = [
   { path: "/calculator", name: "ノーマル電卓", text: "ふつうに計算できる電卓" },
+  { path: "/scientific", name: "関数電卓", text: "sin や √ も計算できる電卓" },
   { path: "/warikan", name: "割り勘", text: "人数で割って 1 人分を出す" },
   { path: "/prank", name: "いたずら電卓", text: "ちょっと答えがおかしい電卓" },
 ];
