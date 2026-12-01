@@ -33,18 +33,12 @@
   text-align: center;
 }
 
-.functions,
 .buttons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
 }
 
-.functions {
-  margin-bottom: 10px;
-}
-
-.functions button,
 .buttons button {
   font-size: 20px;
   padding: 14px 0;
@@ -53,14 +47,8 @@
   cursor: pointer;
 }
 
-.functions button:active,
 .buttons button:active {
   opacity: 0.7;
-}
-
-.functions button {
-  background: #8e7cc3;
-  color: white;
 }
 
 .buttons .number {
@@ -75,11 +63,14 @@
 .buttons .clear {
   background: #e06666;
   color: white;
-  grid-column: span 2;
 }
 
 .buttons .equal {
   background: #f5a623;
   color: white;
-  grid-column: span 2;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 16px;
 }
