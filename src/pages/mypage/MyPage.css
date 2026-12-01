@@ -5,16 +5,6 @@
   text-align: center;
 }
 
-/* マイページのタイトル */
-.mypage-title {
-  border: 3px solid #9acd32;
-  border-radius: 12px;
-  background-color: #f0ffd9;
-  padding: 20px;
-  margin-bottom: 20px;
-  font-size: 28px;
-}
-
 /* 〇〇さんのマイページ */
 .mypage-user {
   border: 3px solid #9acd32;

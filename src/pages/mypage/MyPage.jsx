@@ -24,19 +24,11 @@ function MyPage(props) {
   };
 
   useEffect(() => {
-    if (props.user !== null && props.user !== undefined) {
-      getAchievements();
-    }
-  }, [props.user]);
-
-  if (props.user === null || props.user === undefined) {
-    return <p>ログインしてください</p>;
-  }
+    getAchievements();
+  }, []);
 
   return (
     <div className="mypage">
-      <h1 className="mypage-title">マイページ</h1>
-
       <h2 className="mypage-user">{props.user.displayName}さんのマイページ</h2>
 
       <h3 className="achievements-title">獲得した実績</h3>
