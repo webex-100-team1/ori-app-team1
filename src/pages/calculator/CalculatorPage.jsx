@@ -1,84 +1,135 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import "./CalculatorPage.css";
 
 function CalculatorPage() {
-  const [a, setA] = useState("");
-  const [op, setOp] = useState("");
-  const [b, setB] = useState("");
+  const [first, setFirst] = useState("");
+  const [operator, setOperator] = useState("");
+  const [second, setSecond] = useState("");
   const [message, setMessage] = useState("");
+  // = で答えを出した直後かどうか。直後に数字を押したら、新しい計算として始める
+  const [answered, setAnswered] = useState(false);
 
-  const pressNumber = (n) => {
+  const pushNumber = (n) => {
     setMessage("");
-    if (op === "") {
-      setA(a + n);
+    if (answered) {
+      setFirst(n);
+      setAnswered(false);
+      return;
+    }
+    if (operator === "") {
+      setFirst(first + n);
     } else {
-      setB(b + n);
+      setSecond(second + n);
     }
   };
 
-  const pressOperator = (o) => {
-    if (a !== "" && b === "") {
-      setOp(o);
+  const pushOperator = (o) => {
+    if (first !== "" && second === "") {
+      setOperator(o);
+      setAnswered(false);
     }
   };
 
-  const pressEqual = () => {
-    if (a !== "" && op !== "" && b !== "") {
-      const x = Number(a);
-      const y = Number(b);
+  const calculate = () => {
+    if (first !== "" && operator !== "" && second !== "") {
+      const x = Number(first);
+      const y = Number(second);
       let result = 0;
-      if (op === "+") {
+      if (operator === "+") {
         result = x + y;
       }
-      if (op === "-") {
+      if (operator === "-") {
         result = x - y;
       }
-      if (op === "×") {
+      if (operator === "×") {
         result = x * y;
       }
-      if (op === "÷") {
+      if (operator === "÷") {
         if (y === 0) {
           setMessage("0では割れません");
-          setA("");
-          setOp("");
-          setB("");
+          setFirst("");
+          setOperator("");
+          setSecond("");
           return;
         }
         result = x / y;
       }
-      setA(String(result));
-      setOp("");
-      setB("");
+      setFirst(String(result));
+      setOperator("");
+      setSecond("");
+      setAnswered(true);
     }
   };
 
-  const pressClear = () => {
-    setA("");
-    setOp("");
-    setB("");
+  const clear = () => {
+    setFirst("");
+    setOperator("");
+    setSecond("");
     setMessage("");
+    setAnswered(false);
   };
 
   return (
     <div className="calculator">
-      <h1>おもしろ電卓</h1>
+      <h1>ノーマル電卓</h1>
       <div className="display">
-        {a === "" ? "0" : a} {op} {b}
+        {first === "" ? "0" : first} {operator} {second}
       </div>
-      <p>{message}</p>
-      {["7", "8", "9", "4", "5", "6", "1", "2", "3", "0"].map((n) => (
-        <button key={n} onClick={() => pressNumber(n)}>
-          {n}
+      <p className="message">{message}</p>
+      <div className="buttons">
+        <button className="number" onClick={() => pushNumber("7")}>
+          7
         </button>
-      ))}
-      <br />
-      {["+", "-", "×", "÷"].map((o) => (
-        <button key={o} onClick={() => pressOperator(o)}>
-          {o}
+        <button className="number" onClick={() => pushNumber("8")}>
+          8
         </button>
-      ))}
-      <button onClick={pressEqual}>=</button>
-      <button onClick={pressClear}>C</button>
+        <button className="number" onClick={() => pushNumber("9")}>
+          9
+        </button>
+        <button className="operator" onClick={() => pushOperator("÷")}>
+          ÷
+        </button>
+        <button className="number" onClick={() => pushNumber("4")}>
+          4
+        </button>
+        <button className="number" onClick={() => pushNumber("5")}>
+          5
+        </button>
+        <button className="number" onClick={() => pushNumber("6")}>
+          6
+        </button>
+        <button className="operator" onClick={() => pushOperator("×")}>
+          ×
+        </button>
+        <button className="number" onClick={() => pushNumber("1")}>
+          1
+        </button>
+        <button className="number" onClick={() => pushNumber("2")}>
+          2
+        </button>
+        <button className="number" onClick={() => pushNumber("3")}>
+          3
+        </button>
+        <button className="operator" onClick={() => pushOperator("-")}>
+          -
+        </button>
+        <button className="number" onClick={() => pushNumber("0")}>
+          0
+        </button>
+        <button className="clear" onClick={clear}>
+          C
+        </button>
+        <button className="equal" onClick={calculate}>
+          =
+        </button>
+        <button className="operator" onClick={() => pushOperator("+")}>
+          +
+        </button>
+      </div>
+      <Link className="back" to="/">
+        一覧に戻る
+      </Link>
     </div>
   );
 }
