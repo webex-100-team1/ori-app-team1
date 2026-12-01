@@ -5,68 +5,62 @@
 
 ## 作るもの
 
-- ノーマル電卓と同じように計算できる
-- 関数のボタンがある
-  - 今入力している数にかける関数：`sin`・`cos`・`tan`（角度は度）・`√`・`log`・`ln`・`x²`・`1/x`・`n!`
-  - 定数：`π`・`e`
-  - 演算子：`^`（累乗）
-  - 小数点（`.`）と符号の切り替え（`±`）
-- 計算できない数のときは、表示欄の下にメッセージが出る
+PR #5 で作ってくれた関数電卓を、そのまま `/scientific` のページに移してある（見出しを「関数電卓」に、CSS のクラスの頭を `.scientific` に変えただけ）。一覧の「関数電卓」から開ける。このシートでは、ノーマル電卓とそろえる仕上げをする。
+
+- state と関数の名前が、ノーマル電卓と同じになる
+- 答えが出たあとに数字を押すと、新しい計算として始まる
 - 一覧に戻るリンクがある
 
 使うデータ：なし
 
-前に作ってくれた関数電卓のコードは、`scientific` ブランチの `src/pages/calculator/CalculatorPage.jsx` に残っている（GitHub でブランチを `scientific` に切り替えると見られる）。このシートでは、今のノーマル電卓をコピーして、そこに `scientific` ブランチの関数を持ってくる。名前はノーマル電卓に合わせる（`a` → `first`、`op` → `operator`、`b` → `second`、`press〜` → `push〜`）。
+計算の動き（関数・π・e・^・エラーのメッセージ）は今のままでよい。変えないこと。
 
 ## 手順
 
-### ステップ 1：ノーマル電卓をコピーする
+### ステップ 1：名前をノーマル電卓にそろえる
 
-「`src/pages/calculator/CalculatorPage.jsx` の中身を `ScientificPage.jsx` にコピーする。関数の名前を `ScientificPage` に、見出しを『関数電卓』に、読み込む CSS を `./ScientificPage.css` に変える」
+「state と関数の名前を、次のとおりに変える」
 
-「`CalculatorPage.css` の中身も `ScientificPage.css` にコピーする」
+| 今の名前 | 新しい名前 |
+| --- | --- |
+| `a` / `setA` | `first` / `setFirst` |
+| `op` / `setOp` | `operator` / `setOperator` |
+| `b` / `setB` | `second` / `setSecond` |
+| `pressNumber` | `pushNumber` |
+| `pressOperator` | `pushOperator` |
+| `pressEqual` | `calculate` |
+| `pressClear` | `clear` |
+| `pressDot` | `pushDot` |
+| `pressSign` | `pushSign` |
+| `pressFunction` | `pushFunction` |
+| `pressConstant` | `pushConstant` |
 
-電卓のファイル（`src/pages/calculator/` の中）は書き換えない。
+`message`・`current`・`setCurrent`・`toText`・`showError` はそのままでよい。
 
-- 一覧で「関数電卓」を押すと、「関数電卓」の見出しのページに移れば OK
-- `12 + 3 =` で `15`、続けて `5` を押すと `5` から打ち直しになれば OK
+- `12 + 3 =` で `15`、`30 sin` で `0.5`、`2 ^ 10 =` で `1024` と出れば OK
+- `5 ÷ 0 =` で「0では割れません」と出れば OK
 
-### ステップ 2：小数点と ± を足す
+### ステップ 2：答えのあとに数字を押したら打ち直しにする
 
-「`scientific` ブランチの `toText`・`current`・`setCurrent`・`pressDot`・`pressSign` を持ってきて、名前を `pushDot`・`pushSign` にする。中で使う `a`・`op`・`b` も今の名前に直す」
+今は、`12 + 3 =` で `15` が出たあとに `5` を押すと `155` になる。ノーマル電卓と同じように直す。
 
-「`pushDot` と `pushSign` を直す。`answered` が `true`（答えを出した直後）なら、`pushDot` は `0.` から新しく打ち始める」
+「`answered` という state を作る。最初は `false`。`calculate` で答えを出したら `true` にする」
 
-「`.` と `±` のボタンを置く」
+「`pushNumber` を直す。`answered` が `true` なら、押した数字を `first` に入れ直して、`answered` を `false` にする」
 
-- `1 . 5 + 1 =` で `2.5` と出れば OK
-- `0.1 + 0.2 =` で `0.3` と出れば OK（`0.30000000000000004` にならない）
-- `5 ±` で `-5` になれば OK
+「`pushDot` も同じように直す。`answered` が `true` なら、`first` を `0.` にして、`answered` を `false` にする」
 
-### ステップ 3：1 つの数にかける関数を足す
+「`pushOperator` と `clear` では、`answered` を `false` にする」
 
-「`scientific` ブランチの `pressFunction` を持ってきて、名前を `pushFunction` にする。中で使う名前も今のものに直す」
+ノーマル電卓（`src/pages/calculator/CalculatorPage.jsx`）の `answered` の使い方が見本になる。
 
-「`sin`・`cos`・`tan`・`√`・`log`・`ln`・`x²`・`1/x`・`n!` のボタンを置く」
+- `12 + 3 =` のあと `5` を押すと、`5` から打ち直しになれば OK
+- `12 + 3 =` のあと `× 2 =` と押すと、`30` と出れば OK
+- `12 + 3 =` のあと `√` を押すと、`15` の √ になれば OK
 
-- `30 sin` で `0.5`、`9 √` で `3`、`100 log` で `2`、`5 n!` で `120` と出れば OK
-- `90 tan`・`-4 √`（`4 ±` のあと `√`）・`0 log` で、それぞれメッセージが出れば OK
+### ステップ 3：一覧に戻るリンクを置く
 
-### ステップ 4：π・e と ^ を足す
+「一覧（`/`）に戻るリンクを置く」
 
-「`scientific` ブランチの `pressConstant` を持ってきて、名前を `pushConstant` にする。`π` と `e` のボタンを置く」
-
-「`calculate` を直す。演算子が `^` なら累乗を計算する。答えが無限大などで計算できないときは、『計算できません』のメッセージを出して、数を全部空にする」
-
-「`^` のボタンを置く。押したときは `pushOperator` を呼ぶ」
-
-- `π` で `3.1415926536` と出れば OK
-- `2 ^ 10 =` で `1024` と出れば OK
-- `10 ^ 400 =` で「計算できません」と出れば OK
-
-### ステップ 5：見た目を整える
-
-「関数のボタン（`sin`〜`^`）を、数字のボタンの上に 4 列で並べる。数字・演算子・関数のボタンを、色で見分けられるようにする」
-
-- 関数のボタンが数字のボタンの上にまとまっていて、色で見分けられれば OK
-- 参考：書き方の見本「CSS」
+- 押すと一覧に戻れば OK
+- 参考：書き方の見本「ページの移動」
