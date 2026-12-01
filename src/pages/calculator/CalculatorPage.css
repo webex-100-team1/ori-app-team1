@@ -1,13 +1,85 @@
 .calculator {
-  max-width: 320px;
+  max-width: 360px;
   margin: 40px auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: #f2f2f2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.calculator h1 {
+  font-size: 20px;
+  text-align: center;
+  margin: 0 0 16px;
 }
 
 .display {
-  font-size: 36px;
+  font-size: 32px;
   text-align: right;
-  padding: 12px;
-  min-height: 48px;
-  border: 2px solid #888;
+  padding: 16px;
+  min-height: 40px;
+  background: #222;
+  color: white;
   border-radius: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.message {
+  min-height: 20px;
+  margin: 8px 0;
+  font-size: 14px;
+  color: #d33;
+  text-align: center;
+}
+
+.functions,
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.functions {
+  margin-bottom: 10px;
+}
+
+.functions button,
+.buttons button {
+  font-size: 20px;
+  padding: 14px 0;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.functions button:active,
+.buttons button:active {
+  opacity: 0.7;
+}
+
+.functions button {
+  background: #8e7cc3;
+  color: white;
+}
+
+.buttons .number {
+  background: white;
+}
+
+.buttons .operator {
+  background: #4a90d9;
+  color: white;
+}
+
+.buttons .clear {
+  background: #e06666;
+  color: white;
+  grid-column: span 2;
+}
+
+.buttons .equal {
+  background: #f5a623;
+  color: white;
+  grid-column: span 2;
 }
