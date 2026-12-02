@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
+import { addDoc, collection } from "firebase/firestore";
+import { db } from "../../firebase.js";
 import "./WarikanPage.css";
 
 function WarikanPage(props) {
@@ -9,6 +11,8 @@ function WarikanPage(props) {
   const [message, setMessage] = useState("");
   // = で答えを出した直後かどうか。直後に数字を押したら、新しい計算として始める
   const [answered, setAnswered] = useState(false);
+  const [title, setTitle] = useState("");
+  const [people, setPeople] = useState("");
 
   const pushNumber = (n) => {
     setMessage("");
@@ -70,6 +74,41 @@ function WarikanPage(props) {
     setAnswered(false);
   };
 
+  const changeTitle = (e) => {
+    setTitle(e.target.value);
+  };
+
+  const changePeople = (e) => {
+    setPeople(e.target.value);
+  };
+
+  const addWarikan = async () => {
+    const total = Number(first);
+    const peopleNumber = Number(people);
+
+    if (
+      operator === "" &&
+      total > 0 &&
+      title !== "" &&
+      peopleNumber >= 1 &&
+      Number.isInteger(peopleNumber)
+    ) {
+      await addDoc(collection(db, "warikans"), {
+        uid: props.user.uid,
+        userName: props.user.displayName,
+        title: title,
+        total: total,
+        people: peopleNumber,
+        perPerson: Math.ceil(total / peopleNumber),
+        paid: false,
+        createdAt: Date.now(),
+      });
+
+      setTitle("");
+      setPeople("");
+    }
+  };
+
   return (
     <div className="warikan">
       <h1>割り勘</h1>
@@ -127,6 +166,18 @@ function WarikanPage(props) {
           +
         </button>
       </div>
+      <div>
+        <p>飲み会の名前</p>
+        <input value={title} onChange={changeTitle} />
+
+        <p>人数</p>
+        <input value={people} onChange={changePeople} />
+
+        <div>
+          <button onClick={addWarikan}>割り勘する</button>
+        </div>
+      </div>
+
       <Link className="back" to="/">
         一覧に戻る
       </Link>
