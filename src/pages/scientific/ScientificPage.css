@@ -1,0 +1,91 @@
+.scientific {
+  max-width: 360px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: #f2f2f2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.scientific h1 {
+  font-size: 20px;
+  text-align: center;
+  margin: 0 0 16px;
+}
+
+.scientific .display {
+  font-size: 32px;
+  text-align: right;
+  padding: 16px;
+  min-height: 40px;
+  background: #222;
+  color: white;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.scientific .message {
+  min-height: 20px;
+  margin: 8px 0;
+  font-size: 14px;
+  color: #d33;
+  text-align: center;
+}
+
+.scientific .functions,
+.scientific .buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.scientific .functions {
+  margin-bottom: 10px;
+}
+
+.scientific .functions button,
+.scientific .buttons button {
+  font-size: 20px;
+  padding: 14px 0;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.scientific .functions button:active,
+.scientific .buttons button:active {
+  opacity: 0.7;
+}
+
+.scientific .functions button {
+  background: #8e7cc3;
+  color: white;
+}
+
+.scientific .buttons .number {
+  background: white;
+}
+
+.scientific .buttons .operator {
+  background: #4a90d9;
+  color: white;
+}
+
+.scientific .buttons .clear {
+  background: #e06666;
+  color: white;
+  grid-column: span 2;
+}
+
+.scientific .buttons .equal {
+  background: #f5a623;
+  color: white;
+  grid-column: span 2;
+}
+
+.scientific .back-link {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
