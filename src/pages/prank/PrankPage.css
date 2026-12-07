@@ -1,0 +1,145 @@
+.prank {
+  max-width: 360px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: #f2f2f2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.prank h1 {
+  font-size: 20px;
+  text-align: center;
+  margin: 0 0 16px;
+}
+
+.prank .display {
+  font-size: 32px;
+  text-align: right;
+  padding: 16px;
+  min-height: 40px;
+  background: #222;
+  color: white;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.prank .message {
+  min-height: 20px;
+  margin: 8px 0;
+  font-size: 14px;
+  color: #d33;
+  text-align: center;
+}
+
+.prank .buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.prank .buttons button {
+  font-size: 20px;
+  padding: 14px 0;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.prank .buttons button:active {
+  opacity: 0.7;
+}
+
+.prank .buttons .number {
+  background: white;
+}
+
+.prank .buttons .operator {
+  background: #4a90d9;
+  color: white;
+}
+
+.prank .buttons .clear {
+  background: #e06666;
+  color: white;
+}
+
+.prank .buttons .equal {
+  background: #f5a623;
+  color: white;
+}
+
+.prank .back {
+  display: inline-block;
+  margin-top: 16px;
+}
+
+/* ここから演出。effect のクラスは .prank と同じ div に付くので、.prank.shake のように続けて書く */
+
+/* 割り切れない割り算：小刻みに震える */
+/*要素を小刻みに震わせるアニメーション（prank-shake）を、1回0.1秒の速さで等速かつ無限に繰り返す*/
+.prank.shake .display {
+  animation: prank-shake 0.1s linear infinite;
+}
+
+@keyframes prank-shake {
+  0% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+  100% {
+    transform: translateX(-3px);
+  }
+}
+
+/* 足し算で 100 以上：文字がふくらむ */
+.prank.grow .display {
+  animation: prank-grow 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes prank-grow {
+  from {
+    font-size: 32px;
+  }
+  to {
+    font-size: 60px;
+  }
+}
+
+/* 引き算でマイナス：画面が青くなる */
+.prank.freeze {
+  background: #4a90d9;
+}
+
+/* 0 で割る：「エラー」が画面いっぱいに点滅する */
+.prank .error-cover {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25vw;
+  font-weight: bold;
+  color: white;
+  background: red;
+  pointer-events: none;
+  animation: prank-blink 0.5s steps(1) infinite;
+}
+
+@keyframes prank-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
