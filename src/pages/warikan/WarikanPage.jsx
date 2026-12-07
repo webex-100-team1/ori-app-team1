@@ -7,6 +7,9 @@ import {
   orderBy,
   query,
   where,
+  doc,
+  updateDoc,
+  deleteDoc,
 } from "firebase/firestore";
 import { db } from "../../firebase.js";
 import "./WarikanPage.css";
@@ -137,91 +140,119 @@ function WarikanPage(props) {
     }
   };
 
+  const payWarikan = async (id) => {
+    await updateDoc(doc(db, "warikans", id), {
+      paid: true,
+    });
+    getWarikans();
+  };
+
+  const deleteWarikan = async (id) => {
+    await deleteDoc(doc(db, "warikans", id));
+    getWarikans();
+  };
+
   return (
     <div className="warikan">
       <h1>割り勘</h1>
-      <div className="display">
-        {first === "" ? "0" : first} {operator} {second}
-      </div>
-      <p className="message">{message}</p>
-      <div className="buttons">
-        <button className="number" onClick={() => pushNumber("7")}>
-          7
-        </button>
-        <button className="number" onClick={() => pushNumber("8")}>
-          8
-        </button>
-        <button className="number" onClick={() => pushNumber("9")}>
-          9
-        </button>
-        <button className="operator" onClick={() => pushOperator("÷")}>
-          ÷
-        </button>
-        <button className="number" onClick={() => pushNumber("4")}>
-          4
-        </button>
-        <button className="number" onClick={() => pushNumber("5")}>
-          5
-        </button>
-        <button className="number" onClick={() => pushNumber("6")}>
-          6
-        </button>
-        <button className="operator" onClick={() => pushOperator("×")}>
-          ×
-        </button>
-        <button className="number" onClick={() => pushNumber("1")}>
-          1
-        </button>
-        <button className="number" onClick={() => pushNumber("2")}>
-          2
-        </button>
-        <button className="number" onClick={() => pushNumber("3")}>
-          3
-        </button>
-        <button className="operator" onClick={() => pushOperator("-")}>
-          -
-        </button>
-        <button className="number" onClick={() => pushNumber("0")}>
-          0
-        </button>
-        <button className="clear" onClick={clear}>
-          C
-        </button>
-        <button className="equal" onClick={calculate}>
-          =
-        </button>
-        <button className="operator" onClick={() => pushOperator("+")}>
-          +
-        </button>
-      </div>
-      <div>
-        <p>飲み会の名前</p>
-        <input value={title} onChange={changeTitle} />
+      <div className="calculator-layout">
+        <div className="calculator">
+          <div className="display">
+            {first === "" ? "0" : first} {operator} {second}
+          </div>
+          <p className="message">{message}</p>
 
-        <p>人数</p>
-        <input value={people} onChange={changePeople} />
+          <div className="buttons">
+            <button className="number" onClick={() => pushNumber("7")}>
+              7
+            </button>
+            <button className="number" onClick={() => pushNumber("8")}>
+              8
+            </button>
+            <button className="number" onClick={() => pushNumber("9")}>
+              9
+            </button>
+            <button className="operator" onClick={() => pushOperator("÷")}>
+              ÷
+            </button>
+            <button className="number" onClick={() => pushNumber("4")}>
+              4
+            </button>
+            <button className="number" onClick={() => pushNumber("5")}>
+              5
+            </button>
+            <button className="number" onClick={() => pushNumber("6")}>
+              6
+            </button>
+            <button className="operator" onClick={() => pushOperator("×")}>
+              ×
+            </button>
+            <button className="number" onClick={() => pushNumber("1")}>
+              1
+            </button>
+            <button className="number" onClick={() => pushNumber("2")}>
+              2
+            </button>
+            <button className="number" onClick={() => pushNumber("3")}>
+              3
+            </button>
+            <button className="operator" onClick={() => pushOperator("-")}>
+              -
+            </button>
+            <button className="number" onClick={() => pushNumber("0")}>
+              0
+            </button>
+            <button className="clear" onClick={clear}>
+              C
+            </button>
+            <button className="equal" onClick={calculate}>
+              =
+            </button>
+            <button className="operator" onClick={() => pushOperator("+")}>
+              +
+            </button>
+          </div>
+        </div>
+        <div className="warikan-input">
+          <p>飲み会の名前</p>
+          <input value={title} onChange={changeTitle} />
 
-        <div>
-          <button onClick={addWarikan}>割り勘する</button>
+          <p>人数</p>
+          <input value={people} onChange={changePeople} />
+
+          <div>
+            <button onClick={addWarikan}>割り勘する</button>
+          </div>
         </div>
       </div>
-
       <div>
         <h2>割り勘の記録</h2>
 
         {warikans.length === 0 ? <p>まだ記録がありません</p> : ""}
 
         {warikans.map((warikan) => (
-          <div key={warikan.id}>
+          <div
+            key={warikan.id}
+            className={warikan.paid ? "warikan-record paid" : "warikan-record"}
+          >
             <h3>{warikan.title}</h3>
             <p>合計：{warikan.total}円</p>
             <p>人数：{warikan.people}人</p>
             <p>1人あたり：{warikan.perPerson}円</p>
             <p>{new Date(warikan.createdAt).toLocaleString("ja-JP")}</p>
+
+            {warikan.paid === false ? (
+              <button onClick={() => payWarikan(warikan.id)}>
+                精算済みにする
+              </button>
+            ) : (
+              <p>精算済み</p>
+            )}
+
+            <button onClick={() => deleteWarikan(warikan.id)}>削除</button>
           </div>
         ))}
       </div>
-
       <Link className="back" to="/">
         一覧に戻る
       </Link>
