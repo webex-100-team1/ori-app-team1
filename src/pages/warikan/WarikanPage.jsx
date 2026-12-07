@@ -1,6 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router";
-import { addDoc, collection } from "firebase/firestore";
+import {
+  addDoc,
+  collection,
+  getDocs,
+  orderBy,
+  query,
+  where,
+} from "firebase/firestore";
 import { db } from "../../firebase.js";
 import "./WarikanPage.css";
 
@@ -13,6 +20,7 @@ function WarikanPage(props) {
   const [answered, setAnswered] = useState(false);
   const [title, setTitle] = useState("");
   const [people, setPeople] = useState("");
+  const [warikans, setWarikans] = useState([]);
 
   const pushNumber = (n) => {
     setMessage("");
@@ -82,6 +90,25 @@ function WarikanPage(props) {
     setPeople(e.target.value);
   };
 
+  const getWarikans = async () => {
+    const snapshot = await getDocs(
+      query(
+        collection(db, "warikans"),
+        where("uid", "==", props.user.uid),
+        orderBy("createdAt", "desc"),
+      ),
+    );
+    const newWarikans = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+    setWarikans(newWarikans);
+  };
+
+  useEffect(() => {
+    getWarikans();
+  }, []);
+
   const addWarikan = async () => {
     const total = Number(first);
     const peopleNumber = Number(people);
@@ -104,6 +131,7 @@ function WarikanPage(props) {
         createdAt: Date.now(),
       });
 
+      getWarikans();
       setTitle("");
       setPeople("");
     }
@@ -176,6 +204,22 @@ function WarikanPage(props) {
         <div>
           <button onClick={addWarikan}>割り勘する</button>
         </div>
+      </div>
+
+      <div>
+        <h2>割り勘の記録</h2>
+
+        {warikans.length === 0 ? <p>まだ記録がありません</p> : ""}
+
+        {warikans.map((warikan) => (
+          <div key={warikan.id}>
+            <h3>{warikan.title}</h3>
+            <p>合計：{warikan.total}円</p>
+            <p>人数：{warikan.people}人</p>
+            <p>1人あたり：{warikan.perPerson}円</p>
+            <p>{new Date(warikan.createdAt).toLocaleString("ja-JP")}</p>
+          </div>
+        ))}
       </div>
 
       <Link className="back" to="/">
