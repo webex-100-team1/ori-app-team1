@@ -83,3 +83,9 @@
   color: white;
   grid-column: span 2;
 }
+
+.scientific .back-link {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
