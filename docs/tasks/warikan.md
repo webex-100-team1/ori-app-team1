@@ -25,6 +25,10 @@
 
 「`CalculatorPage.css` の中身も `WarikanPage.css` にコピーする」
 
+「ページ全体を囲む `div` の `className` を `calculator` から `warikan` に変える。`WarikanPage.css` のセレクタは、全部頭に `.warikan` を付ける（例：`.display` → `.warikan .display`）」
+
+CSS はページをまたいで効くので、`.display` のままだとノーマル電卓の見た目まで変わってしまう。頭に `.warikan` を付けると、このページだけに効く。
+
 電卓のファイル（`src/pages/calculator/` の中）は書き換えない。
 
 - 一覧で「割り勘」を押すと、「割り勘」の見出しのページに移れば OK

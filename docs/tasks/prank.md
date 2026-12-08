@@ -35,6 +35,10 @@
 
 「`CalculatorPage.css` の中身も `PrankPage.css` にコピーする」
 
+「ページ全体を囲む `div` の `className` を `calculator` から `prank` に変える。`PrankPage.css` のセレクタは、全部頭に `.prank` を付ける（例：`.display` → `.prank .display`）」
+
+CSS はページをまたいで効くので、`.display` のままだとノーマル電卓の見た目まで変わってしまう。頭に `.prank` を付けると、このページだけに効く。
+
 電卓のファイル（`src/pages/calculator/` の中）は書き換えない。
 
 - 一覧で「いたずら電卓」を押すと、「いたずら電卓」の見出しのページに移れば OK
