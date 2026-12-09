@@ -75,7 +75,11 @@
 .scientific .buttons .clear {
   background: #e06666;
   color: white;
-  grid-column: span 2;
+}
+
+.scientific .buttons .delete {
+  background: #c9c9c9;
+  color: #222;
 }
 
 .scientific .buttons .equal {

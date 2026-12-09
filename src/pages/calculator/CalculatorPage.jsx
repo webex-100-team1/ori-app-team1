@@ -70,14 +70,34 @@ function CalculatorPage() {
     setAnswered(false);
   };
 
+  // C：1 つだけ消す。答えが出た直後は消す対象がないので、全部消す
+  const deleteOne = () => {
+    setMessage("");
+    if (answered) {
+      clear();
+    } else if (second !== "") {
+      setSecond(second.slice(0, -1));
+    } else if (operator !== "") {
+      setOperator("");
+    } else {
+      setFirst(first.slice(0, -1));
+    }
+  };
+
   return (
-    <div className="calculator">
+    <div className="normal-calculator">
       <h1>ノーマル電卓</h1>
-      <div className="display">
+      <div className="normal-display">
         {first === "" ? "0" : first} {operator} {second}
       </div>
-      <p className="message">{message}</p>
-      <div className="buttons">
+      <p className="normal-message">{message}</p>
+      <div className="normal-buttons">
+        <button className="clear wide" onClick={clear}>
+          AC
+        </button>
+        <button className="delete wide" onClick={deleteOne}>
+          C
+        </button>
         <button className="number" onClick={() => pushNumber("7")}>
           7
         </button>
@@ -114,11 +134,8 @@ function CalculatorPage() {
         <button className="operator" onClick={() => pushOperator("-")}>
           -
         </button>
-        <button className="number" onClick={() => pushNumber("0")}>
+        <button className="number wide" onClick={() => pushNumber("0")}>
           0
-        </button>
-        <button className="clear" onClick={clear}>
-          C
         </button>
         <button className="equal" onClick={calculate}>
           =
@@ -127,7 +144,7 @@ function CalculatorPage() {
           +
         </button>
       </div>
-      <Link className="back" to="/">
+      <Link className="normal-back" to="/">
         一覧に戻る
       </Link>
     </div>

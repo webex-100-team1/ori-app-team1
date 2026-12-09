@@ -190,6 +190,20 @@ function ScientificPage() {
     setAnswered(false);
   };
 
+  // C：1 つだけ消す。答えが出た直後は、消す対象がないので全部消す
+  const deleteOne = () => {
+    setMessage("");
+    if (answered) {
+      clear();
+    } else if (second !== "") {
+      setSecond(second.slice(0, -1));
+    } else if (operator !== "") {
+      setOperator("");
+    } else {
+      setFirst(first.slice(0, -1));
+    }
+  };
+
   return (
     <div className="scientific">
       <Link to="/">← 一覧に戻る</Link>
@@ -258,6 +272,9 @@ function ScientificPage() {
           +
         </button>
         <button className="clear" onClick={clear}>
+          AC
+        </button>
+        <button className="delete" onClick={deleteOne}>
           C
         </button>
         <button className="equal" onClick={calculate}>
