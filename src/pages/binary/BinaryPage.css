@@ -1,0 +1,15 @@
+.binary .decimal {
+  font-size: 18px;
+  text-align: right;
+  color: #cccccc;
+  padding: 8px;
+  min-height: 24px;
+}
+
+.binary .buttons {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.binary .equal {
+  grid-column: span 2;
+}
