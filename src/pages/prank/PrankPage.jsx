@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { addDoc, collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "../../firebase.js";
@@ -14,6 +14,24 @@ function PrankPage(props) {
   const [answered, setAnswered] = useState(false);
   // どの演出を出しているか（"shake" / "grow" / "freeze" / "error"）。出していないときは ""
   const [effect, setEffect] = useState("");
+
+  const beep = () => {
+    const audioContext = new AudioContext();
+    const oscillator = audioContext.createOscillator();
+    oscillator.frequency.value = 880;
+    oscillator.connect(audioContext.destination);
+    oscillator.onended = () => audioContext.close();
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.2);
+  };
+
+  useEffect(() => {
+    if (effect === "error") {
+      beep();
+      const timer = setInterval(beep, 500);
+      return () => clearInterval(timer);
+    }
+  }, [effect]);
 
   const saveAchievement = async (name) => {
     const snapshot = await getDocs(
@@ -87,7 +105,6 @@ function PrankPage(props) {
         navigate("/slot");
         return;
       }
-
       let achievementName = "";
       if (operator === "÷" && !Number.isInteger(result)) {
         setEffect("shake");
@@ -182,7 +199,7 @@ function PrankPage(props) {
       <Link className="back" to="/">
         一覧に戻る
       </Link>
-      {effect === "error" ? <div className="error-cover">エラー</div> : ""}
+      {effect === "error" ? <div className="error-cover">💀</div> : ""}
     </div>
   );
 }
