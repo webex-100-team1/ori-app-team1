@@ -1,4 +1,4 @@
-.calculator {
+.normal-calculator {
   max-width: 360px;
   margin: 40px auto;
   padding: 20px;
@@ -7,13 +7,13 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.calculator h1 {
+.normal-calculator h1 {
   font-size: 20px;
   text-align: center;
   margin: 0 0 16px;
 }
 
-.display {
+.normal-calculator .normal-display {
   font-size: 32px;
   text-align: right;
   padding: 16px;
@@ -25,7 +25,7 @@
   white-space: nowrap;
 }
 
-.message {
+.normal-calculator .normal-message {
   min-height: 20px;
   margin: 8px 0;
   font-size: 14px;
@@ -33,13 +33,13 @@
   text-align: center;
 }
 
-.buttons {
+.normal-calculator .normal-buttons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
 }
 
-.buttons button {
+.normal-calculator .normal-buttons button {
   font-size: 20px;
   padding: 14px 0;
   border: none;
@@ -47,30 +47,40 @@
   cursor: pointer;
 }
 
-.buttons button:active {
+.normal-calculator .normal-buttons button:active {
   opacity: 0.7;
 }
 
-.buttons .number {
+.normal-calculator .normal-buttons .number {
   background: white;
+  color: #222;
 }
 
-.buttons .operator {
+.normal-calculator .normal-buttons .operator {
   background: #4a90d9;
   color: white;
 }
 
-.buttons .clear {
+.normal-calculator .normal-buttons .clear {
   background: #e06666;
   color: white;
 }
 
-.buttons .equal {
+.normal-calculator .normal-buttons .delete {
+  background: #c9c9c9;
+  color: #222;
+}
+
+.normal-calculator .normal-buttons .wide {
+  grid-column: span 2;
+}
+
+.normal-calculator .normal-buttons .equal {
   background: #f5a623;
   color: white;
 }
 
-.back {
+.normal-calculator .normal-back {
   display: inline-block;
   margin-top: 16px;
 }
