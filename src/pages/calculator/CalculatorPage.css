@@ -1,3 +1,10 @@
+.normal-page {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background: #e6f9e6 url("/bg-green.jpg") center / cover no-repeat;
+}
+
 .normal-calculator {
   max-width: 360px;
   margin: 40px auto;

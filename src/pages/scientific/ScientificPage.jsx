@@ -205,81 +205,83 @@ function ScientificPage() {
   };
 
   return (
-    <div className="scientific">
-      <Link to="/">← 一覧に戻る</Link>
-      <h1>関数電卓</h1>
-      <div className="display">
-        {first === "" ? "0" : first} {operator} {second}
-      </div>
-      <p className="message">{message}</p>
-      <div className="functions">
-        {["sin", "cos", "tan", "√", "log", "ln", "x²", "1/x", "n!"].map((f) => (
-          <button key={f} onClick={() => pushFunction(f)}>
-            {f}
+    <div className="scientific-page">
+      <div className="scientific">
+        <Link to="/">← 一覧に戻る</Link>
+        <h1>関数電卓</h1>
+        <div className="display">
+          {first === "" ? "0" : first} {operator} {second}
+        </div>
+        <p className="message">{message}</p>
+        <div className="functions">
+          {["sin", "cos", "tan", "√", "log", "ln", "x²", "1/x", "n!"].map((f) => (
+            <button key={f} onClick={() => pushFunction(f)}>
+              {f}
+            </button>
+          ))}
+          <button onClick={() => pushConstant(Math.PI)}>π</button>
+          <button onClick={() => pushConstant(Math.E)}>e</button>
+          <button onClick={() => pushOperator("^")}>^</button>
+        </div>
+        <div className="buttons">
+          <button className="number" onClick={() => pushNumber("7")}>
+            7
           </button>
-        ))}
-        <button onClick={() => pushConstant(Math.PI)}>π</button>
-        <button onClick={() => pushConstant(Math.E)}>e</button>
-        <button onClick={() => pushOperator("^")}>^</button>
-      </div>
-      <div className="buttons">
-        <button className="number" onClick={() => pushNumber("7")}>
-          7
-        </button>
-        <button className="number" onClick={() => pushNumber("8")}>
-          8
-        </button>
-        <button className="number" onClick={() => pushNumber("9")}>
-          9
-        </button>
-        <button className="operator" onClick={() => pushOperator("÷")}>
-          ÷
-        </button>
-        <button className="number" onClick={() => pushNumber("4")}>
-          4
-        </button>
-        <button className="number" onClick={() => pushNumber("5")}>
-          5
-        </button>
-        <button className="number" onClick={() => pushNumber("6")}>
-          6
-        </button>
-        <button className="operator" onClick={() => pushOperator("×")}>
-          ×
-        </button>
-        <button className="number" onClick={() => pushNumber("1")}>
-          1
-        </button>
-        <button className="number" onClick={() => pushNumber("2")}>
-          2
-        </button>
-        <button className="number" onClick={() => pushNumber("3")}>
-          3
-        </button>
-        <button className="operator" onClick={() => pushOperator("-")}>
-          -
-        </button>
-        <button className="number" onClick={() => pushNumber("0")}>
-          0
-        </button>
-        <button className="number" onClick={pushDot}>
-          .
-        </button>
-        <button className="number" onClick={pushSign}>
-          ±
-        </button>
-        <button className="operator" onClick={() => pushOperator("+")}>
-          +
-        </button>
-        <button className="clear" onClick={clear}>
-          AC
-        </button>
-        <button className="delete" onClick={deleteOne}>
-          C
-        </button>
-        <button className="equal" onClick={calculate}>
-          =
-        </button>
+          <button className="number" onClick={() => pushNumber("8")}>
+            8
+          </button>
+          <button className="number" onClick={() => pushNumber("9")}>
+            9
+          </button>
+          <button className="operator" onClick={() => pushOperator("÷")}>
+            ÷
+          </button>
+          <button className="number" onClick={() => pushNumber("4")}>
+            4
+          </button>
+          <button className="number" onClick={() => pushNumber("5")}>
+            5
+          </button>
+          <button className="number" onClick={() => pushNumber("6")}>
+            6
+          </button>
+          <button className="operator" onClick={() => pushOperator("×")}>
+            ×
+          </button>
+          <button className="number" onClick={() => pushNumber("1")}>
+            1
+          </button>
+          <button className="number" onClick={() => pushNumber("2")}>
+            2
+          </button>
+          <button className="number" onClick={() => pushNumber("3")}>
+            3
+          </button>
+          <button className="operator" onClick={() => pushOperator("-")}>
+            -
+          </button>
+          <button className="number" onClick={() => pushNumber("0")}>
+            0
+          </button>
+          <button className="number" onClick={pushDot}>
+            .
+          </button>
+          <button className="number" onClick={pushSign}>
+            ±
+          </button>
+          <button className="operator" onClick={() => pushOperator("+")}>
+            +
+          </button>
+          <button className="clear" onClick={clear}>
+            AC
+          </button>
+          <button className="delete" onClick={deleteOne}>
+            C
+          </button>
+          <button className="equal" onClick={calculate}>
+            =
+          </button>
+        </div>
       </div>
     </div>
   );
