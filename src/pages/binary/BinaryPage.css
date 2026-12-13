@@ -1,15 +1,41 @@
 .binary .decimal {
-  font-size: 18px;
+  font-size: 22px;
+  font-weight: bold;
   text-align: right;
-  color: #cccccc;
-  padding: 8px;
-  min-height: 24px;
+  color: #333333;
+  background-color: #ffffff;
+  border: 1px solid #9acd32;
+  border-radius: 8px;
+  margin-top: 8px;
+  padding: 10px;
+  min-height: 28px;
+  overflow-wrap: anywhere;
 }
 
 .binary .buttons {
+  display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.binary .buttons button {
+  width: 100%;
+  height: 56px;
+  font-size: 20px;
+  padding: 0;
 }
 
 .binary .equal {
   grid-column: span 2;
+}
+
+.binary {
+  width: 100%;
+  max-width: 350px;
+  margin: 24px auto;
+  padding: 16px;
+  background-color: #f5fae8;
+  border: 3px solid #9acd32;
+  border-radius: 12px;
+  box-sizing: border-box;
 }
