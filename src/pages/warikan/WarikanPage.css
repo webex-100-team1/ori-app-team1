@@ -194,3 +194,11 @@
     max-width: 100%;
   }
 }
+
+.warikan {
+  background-color: #f5fae8;
+  border: 3px solid #9acd32;
+  border-radius: 12px;
+  padding: 24px;
+  box-sizing: border-box;
+}
