@@ -19,12 +19,12 @@ function WarikanPage(props) {
   const [operator, setOperator] = useState("");
   const [second, setSecond] = useState("");
   const [message, setMessage] = useState("");
-  // = で答えを出した直後かどうか。直後に数字を押したら、新しい計算として始める
   const [answered, setAnswered] = useState(false);
   const [title, setTitle] = useState("");
   const [people, setPeople] = useState("");
   const [warikans, setWarikans] = useState([]);
 
+  // 数字ボタン
   const pushNumber = (n) => {
     setMessage("");
     if (answered) {
@@ -39,6 +39,7 @@ function WarikanPage(props) {
     }
   };
 
+  // 演算ボタン
   const pushOperator = (o) => {
     if (first !== "" && second === "") {
       setOperator(o);
@@ -46,11 +47,13 @@ function WarikanPage(props) {
     }
   };
 
+  // 電卓の計算
   const calculate = () => {
     if (first !== "" && operator !== "" && second !== "") {
       const x = Number(first);
       const y = Number(second);
       let result = 0;
+
       if (operator === "+") {
         result = x + y;
       }
@@ -70,6 +73,7 @@ function WarikanPage(props) {
         }
         result = x / y;
       }
+
       setFirst(String(result));
       setOperator("");
       setSecond("");
@@ -77,6 +81,7 @@ function WarikanPage(props) {
     }
   };
 
+  // AC：全消去
   const clear = () => {
     setFirst("");
     setOperator("");
@@ -85,14 +90,38 @@ function WarikanPage(props) {
     setAnswered(false);
   };
 
+  // C：1文字削除
+  const deleteOne = () => {
+    setMessage("");
+
+    if (second !== "") {
+      setSecond(second.slice(0, -1));
+    } else if (operator !== "") {
+      setOperator("");
+    } else if (first !== "") {
+      const newFirst = first.slice(0, -1);
+
+      if (newFirst === "-") {
+        setFirst("");
+      } else {
+        setFirst(newFirst);
+      }
+    }
+
+    setAnswered(false);
+  };
+
+  // 飲み会の名前を変更
   const changeTitle = (e) => {
     setTitle(e.target.value);
   };
 
+  // 人数を変更
   const changePeople = (e) => {
     setPeople(e.target.value);
   };
 
+  // 自分の割り勘記録を取得
   const getWarikans = async () => {
     const snapshot = await getDocs(
       query(
@@ -101,23 +130,28 @@ function WarikanPage(props) {
         orderBy("createdAt", "desc"),
       ),
     );
+
     const newWarikans = snapshot.docs.map((doc) => ({
       id: doc.id,
       ...doc.data(),
     }));
+
     setWarikans(newWarikans);
   };
 
+  // ページを開いたときに記録を取得
   useEffect(() => {
     getWarikans();
   }, []);
 
+  // 割り勘の記録を保存
   const addWarikan = async () => {
     const total = Number(first);
     const peopleNumber = Number(people);
 
     if (
       operator === "" &&
+      Number.isFinite(total) &&
       total > 0 &&
       title !== "" &&
       peopleNumber >= 1 &&
@@ -140,13 +174,16 @@ function WarikanPage(props) {
     }
   };
 
+  // 精算済みにする
   const payWarikan = async (id) => {
     await updateDoc(doc(db, "warikans", id), {
       paid: true,
     });
+
     getWarikans();
   };
 
+  // 割り勘の記録を削除
   const deleteWarikan = async (id) => {
     await deleteDoc(doc(db, "warikans", id));
     getWarikans();
@@ -156,14 +193,22 @@ function WarikanPage(props) {
     <div className="warikan-page">
       <div className="warikan">
         <h1>割り勘</h1>
+
         <div className="calculator-layout">
           <div className="calculator">
             <div className="display">
               {first === "" ? "0" : first} {operator} {second}
             </div>
+
             <p className="message">{message}</p>
 
             <div className="buttons">
+              <button className="clear wide" onClick={clear}>
+                AC
+              </button>
+              <button className="delete wide" onClick={deleteOne}>
+                C
+              </button>
               <button className="number" onClick={() => pushNumber("7")}>
                 7
               </button>
@@ -200,11 +245,8 @@ function WarikanPage(props) {
               <button className="operator" onClick={() => pushOperator("-")}>
                 -
               </button>
-              <button className="number" onClick={() => pushNumber("0")}>
+              <button className="number wide" onClick={() => pushNumber("0")}>
                 0
-              </button>
-              <button className="clear" onClick={clear}>
-                C
               </button>
               <button className="equal" onClick={calculate}>
                 =
@@ -214,6 +256,7 @@ function WarikanPage(props) {
               </button>
             </div>
           </div>
+
           <div className="warikan-input">
             <p>飲み会の名前</p>
             <input value={title} onChange={changeTitle} />
@@ -226,7 +269,8 @@ function WarikanPage(props) {
             </div>
           </div>
         </div>
-        <div>
+
+        <div className="warikan-list">
           <h2>割り勘の記録</h2>
 
           {warikans.length === 0 ? <p>まだ記録がありません</p> : ""}
@@ -239,23 +283,33 @@ function WarikanPage(props) {
               }
             >
               <h3>{warikan.title}</h3>
+
               <p>合計：{warikan.total}円</p>
               <p>人数：{warikan.people}人</p>
               <p>1人あたり：{warikan.perPerson}円</p>
               <p>{new Date(warikan.createdAt).toLocaleString("ja-JP")}</p>
 
               {warikan.paid === false ? (
-                <button onClick={() => payWarikan(warikan.id)}>
+                <button
+                  className="pay-button"
+                  onClick={() => payWarikan(warikan.id)}
+                >
                   精算済みにする
                 </button>
               ) : (
                 <p>精算済み</p>
               )}
 
-              <button onClick={() => deleteWarikan(warikan.id)}>削除</button>
+              <button
+                className="delete-button"
+                onClick={() => deleteWarikan(warikan.id)}
+              >
+                削除
+              </button>
             </div>
           ))}
         </div>
+
         <Link className="back" to="/">
           一覧に戻る
         </Link>
