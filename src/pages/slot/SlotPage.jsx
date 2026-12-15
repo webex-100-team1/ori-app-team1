@@ -46,17 +46,40 @@ function SlotPage(props) {
 
   return (
     <div className="slot-page">
-      <h1>スロット</h1>
-      <div className="slot-numbers">
-        {numbers.map((number, index) => (
-          <span className="slot-number" key={index}>
-            {number}
-          </span>
-        ))}
+      <div className="slot-machine">
+        {/* 上の看板 */}
+        <div className="slot-marquee">
+          <span className="slot-crown">👑</span>
+          <span className="slot-star">★</span>
+          <h1>SLOT</h1>
+          <span className="slot-star">★</span>
+        </div>
+
+        {/* 3つのリールとレバー */}
+        <div className="slot-body">
+          <div className="slot-numbers">
+            {numbers.map((number, index) => (
+              <span className="slot-number" key={index}>
+                {number}
+              </span>
+            ))}
+          </div>
+          <button className="slot-button" onClick={spin}>
+            回す
+          </button>
+        </div>
+
+        {/* 飾りの赤いボタン */}
+        <div className="slot-buttons">
+          <span className="slot-deco-button"></span>
+          <span className="slot-deco-button"></span>
+          <span className="slot-deco-button"></span>
+        </div>
+
+        {/* 下の赤いパネル */}
+        <div className="slot-panel">★ ★ ★ ★</div>
       </div>
-      <button className="slot-button" onClick={spin}>
-        回す
-      </button>
+
       <p className="slot-message">{message}</p>
       <Link to="/prank">いたずら電卓に戻る</Link>
     </div>
