@@ -1,0 +1,93 @@
+/* 時間の流れ：0〜1.2秒 ふくらむ → 1.2秒 ひびが入る → 1.8秒〜 破片が落ちる → 3秒で終わり */
+/* 終わりの時間は、PrankPage.jsx の setTimeout とそろえる */
+
+.crack {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  font-weight: bold;
+  line-height: 1;
+  color: #d33;
+  /* 演出の途中でも、下の C ボタンを押せるようにする */
+  pointer-events: none;
+}
+
+.crack-number,
+.crack-piece {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crack-number {
+  animation: crack-grow 1.2s ease-in both;
+}
+
+@keyframes crack-grow {
+  from {
+    transform: scale(0.05);
+  }
+  99% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* ひびが入るまでは見えない。入ったら、ふくらんだ数字と入れ替わる */
+.crack-piece {
+  opacity: 0;
+  background: rgba(225, 240, 250, 0.45);
+  animation:
+    crack-show 0.01s forwards,
+    crack-fall 1s ease-in forwards;
+}
+
+.crack-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation:
+    crack-show 0.01s 1.2s forwards,
+    crack-hide 0.2s 1.8s forwards;
+}
+
+.crack-lines polygon {
+  fill: none;
+  stroke: white;
+  stroke-width: 3px;
+  /* 画面の形に合わせて引き伸ばしても、線の太さを変えない */
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 1px #333);
+}
+
+@keyframes crack-show {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes crack-hide {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes crack-fall {
+  to {
+    transform: translateY(120vh) rotate(var(--turn));
+  }
+}
+
+/* OS の設定で「視差効果を減らす」をオンにしている人には出さない */
+@media (prefers-reduced-motion: reduce) {
+  .crack {
+    display: none;
+  }
+}

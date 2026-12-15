@@ -1,8 +1,12 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { addDoc, collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "../../firebase.js";
+import EffectBoundary from "./EffectBoundary.jsx";
 import "./PrankPage.css";
+
+// 演出のファイルは、使うときに初めて読み込む。壊れていても、ほかのページは開ける
+const CrackEffect = lazy(() => import("./CrackEffect.jsx"));
 
 function PrankPage(props) {
   const navigate = useNavigate();
@@ -30,6 +34,11 @@ function PrankPage(props) {
       beep();
       const timer = setInterval(beep, 500);
       return () => clearInterval(timer);
+    }
+    // 画面が割れる演出が終わったら、元に戻す
+    if (effect === "grow") {
+      const timer = setTimeout(() => setEffect(""), 3200);
+      return () => clearTimeout(timer);
     }
   }, [effect]);
 
@@ -200,6 +209,15 @@ function PrankPage(props) {
         一覧に戻る
       </Link>
       {effect === "error" ? <div className="error-cover">💀</div> : ""}
+      {effect === "grow" ? (
+        <EffectBoundary>
+          <Suspense fallback={null}>
+            <CrackEffect number={first} />
+          </Suspense>
+        </EffectBoundary>
+      ) : (
+        ""
+      )}
     </div>
   );
 }
