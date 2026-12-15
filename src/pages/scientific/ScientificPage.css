@@ -1,3 +1,10 @@
+.scientific-page {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background: #e6f9e6 url("/bg-green.jpg") center / cover no-repeat;
+}
+
 .scientific {
   max-width: 360px;
   margin: 40px auto;
@@ -75,11 +82,21 @@
 .scientific .buttons .clear {
   background: #e06666;
   color: white;
-  grid-column: span 2;
+}
+
+.scientific .buttons .delete {
+  background: #c9c9c9;
+  color: #222;
 }
 
 .scientific .buttons .equal {
   background: #f5a623;
   color: white;
   grid-column: span 2;
+}
+
+.scientific .back-link {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 14px;
 }

@@ -1,0 +1,107 @@
+.binary {
+  width: 100%;
+  max-width: 350px;
+  margin: 24px auto;
+  padding: 16px;
+  background-color: #f2f2f2;
+  border-radius: 12px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.binary h1 {
+  font-size: 20px;
+  text-align: center;
+  margin: 0 0 16px;
+  color: #333333;
+}
+
+.binary .display {
+  font-size: 32px;
+  text-align: right;
+  padding: 16px;
+  min-height: 40px;
+  background: #222;
+  color: white;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.binary .decimal {
+  font-size: 22px;
+  font-weight: bold;
+  text-align: right;
+  color: #333333;
+  background-color: #ffffff;
+  border: 1px solid #9acd32;
+  border-radius: 8px;
+  margin-top: 8px;
+  padding: 10px;
+  min-height: 28px;
+  overflow-wrap: anywhere;
+}
+
+.binary .message {
+  min-height: 20px;
+  margin: 8px 0;
+  font-size: 14px;
+  color: #d33;
+  text-align: center;
+}
+
+.binary .buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.binary .buttons button {
+  width: 100%;
+  height: 56px;
+  font-size: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.binary .buttons button:active {
+  opacity: 0.7;
+}
+
+.binary .buttons .number {
+  background: white;
+  color: #222;
+}
+
+.binary .buttons .operator {
+  background: #4a90d9;
+  color: white;
+}
+
+.binary .buttons .clear {
+  background: #e06666;
+  color: white;
+}
+
+.binary .buttons .equal {
+  grid-column: span 2;
+  background: #f5a623;
+  color: white;
+}
+
+.binary .back {
+  display: inline-block;
+  margin-top: 16px;
+  color: #333333;
+}
+
+.binary-page {
+  background-color: #f5fae8;
+  border: 3px solid #9acd32;
+  border-radius: 12px;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+}
