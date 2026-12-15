@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import "./CrackEffect.css";
 
 // 位置は、画面の左上を [0, 0]、右下を [100, 100] とした [横, 縦]
@@ -26,8 +27,42 @@ const PIECES = RIM.flatMap((rim, i) => {
 const toClipPath = (points) =>
   "polygon(" + points.map(([x, y]) => x + "% " + y + "%").join(", ") + ")";
 
+// ガラスが割れる音を、delay 秒後に鳴らす。戻り値の関数を呼ぶと止まる
+const playCrackSound = (delay) => {
+  const audioContext = new AudioContext();
+  const start = audioContext.currentTime + delay;
+  const length = audioContext.sampleRate * 0.6;
+  const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
+  const data = buffer.getChannelData(0);
+  // 「ザッ」という雑音を、だんだん小さくする。ところどころ強くして、破片の音にする
+  for (let i = 0; i < length; i++) {
+    const chip = Math.random() < 0.002 ? 3 : 1;
+    data[i] = (Math.random() * 2 - 1) * (1 - i / length) ** 6 * chip;
+  }
+  const source = audioContext.createBufferSource();
+  source.buffer = buffer;
+  // 低い音を削って、ガラスらしい高い音にする
+  const filter = audioContext.createBiquadFilter();
+  filter.type = "highpass";
+  filter.frequency.value = 1500;
+  const gain = audioContext.createGain();
+  gain.gain.value = 0.3;
+  source.connect(filter).connect(gain).connect(audioContext.destination);
+  source.start(start);
+  return () => audioContext.close();
+};
+
 // 数字を画面いっぱいにふくらませて、画面を割る。props.number は表示する数字
 function CrackEffect(props) {
+  // ひびが入る 1.4 秒後に鳴らす。C を押すかページを離れると止まる
+  useEffect(() => {
+    // 演出を出さない設定の人には、音も鳴らさない
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    return playCrackSound(1.4);
+  }, []);
+
   // 桁が多いほど文字を小さくして、画面に収める
   const fontSize = "min(" + 130 / props.number.length + "vw, 90vh)";
 
@@ -43,7 +78,7 @@ function CrackEffect(props) {
             clipPath: toClipPath(points),
             transformOrigin: points[1][0] + "% " + points[1][1] + "%",
             // 破片ごとに、落ち始める時間と回る向きを変える
-            animationDelay: "1.2s, " + (1.8 + (i % 5) * 0.06) + "s",
+            animationDelay: "1.4s, " + (2 + (i % 5) * 0.06) + "s",
             "--turn": (i % 2 === 0 ? 1 : -1) * (6 + (i % 4) * 5) + "deg",
           }}
         >

@@ -1,4 +1,4 @@
-/* 時間の流れ：0〜1.2秒 ふくらむ → 1.2秒 ひびが入る → 1.8秒〜 破片が落ちる → 3秒で終わり */
+/* 時間の流れ：0〜1.2秒 ふくらむ → 1.4秒まで止まる → 1.4秒 ひびが入って揺れる → 2秒〜 破片が落ちる → 3.3秒で終わり */
 /* 終わりの時間は、PrankPage.jsx の setTimeout とそろえる */
 
 .crack {
@@ -13,6 +13,28 @@
   pointer-events: none;
 }
 
+/* ひびが入った瞬間に、電卓とガラスを一緒に揺らす */
+/* .prank に transform を付けると .crack が全画面に広がらなくなるので、中の要素を揺らす */
+.crack,
+.prank.grow > :not(.crack) {
+  animation: crack-shake 0.35s 1.4s linear;
+}
+
+@keyframes crack-shake {
+  15% {
+    transform: translate(-14px, 8px);
+  }
+  35% {
+    transform: translate(11px, -7px);
+  }
+  55% {
+    transform: translate(-7px, 4px);
+  }
+  75% {
+    transform: translate(4px, -2px);
+  }
+}
+
 .crack-number,
 .crack-piece {
   position: absolute;
@@ -23,19 +45,17 @@
 }
 
 .crack-number {
-  animation: crack-grow 1.2s ease-in both;
+  animation:
+    crack-grow 1.2s ease-in both,
+    crack-hide 0.01s 1.4s forwards;
 }
 
 @keyframes crack-grow {
   from {
     transform: scale(0.05);
   }
-  99% {
-    opacity: 1;
-  }
   to {
     transform: scale(1);
-    opacity: 0;
   }
 }
 
@@ -54,8 +74,8 @@
   height: 100%;
   opacity: 0;
   animation:
-    crack-show 0.01s 1.2s forwards,
-    crack-hide 0.2s 1.8s forwards;
+    crack-show 0.01s 1.4s forwards,
+    crack-hide 0.2s 2s forwards;
 }
 
 .crack-lines polygon {
@@ -89,5 +109,9 @@
 @media (prefers-reduced-motion: reduce) {
   .crack {
     display: none;
+  }
+
+  .prank.grow > :not(.crack) {
+    animation: none;
   }
 }

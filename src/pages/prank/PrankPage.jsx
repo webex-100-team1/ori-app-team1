@@ -37,7 +37,7 @@ function PrankPage(props) {
     }
     // 画面が割れる演出が終わったら、元に戻す
     if (effect === "grow") {
-      const timer = setTimeout(() => setEffect(""), 3200);
+      const timer = setTimeout(() => setEffect(""), 3400);
       return () => clearTimeout(timer);
     }
   }, [effect]);
