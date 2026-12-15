@@ -81,6 +81,26 @@ function BinaryPage() {
     setAnswered(false);
   };
 
+  const deleteOne = () => {
+    setMessage("");
+
+    if (second !== "") {
+      setSecond(second.slice(0, -1));
+    } else if (operator !== "") {
+      setOperator("");
+    } else if (first !== "") {
+      const newFirst = first.slice(0, -1);
+
+      if (newFirst === "-") {
+        setFirst("");
+      } else {
+        setFirst(newFirst);
+      }
+    }
+
+    setAnswered(false);
+  };
+
   const toDecimal = (value) => {
     if (value === "") {
       return "";
@@ -129,7 +149,10 @@ function BinaryPage() {
           <button className="operator" onClick={() => pushOperator("XOR")}>
             XOR
           </button>
-          <button className="clear" onClick={clear}>
+          <button className="clear wide" onClick={clear}>
+            AC
+          </button>
+          <button className="delete wide" onClick={deleteOne}>
             C
           </button>
           <button className="equal" onClick={calculate}>
