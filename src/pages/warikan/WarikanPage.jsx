@@ -283,7 +283,6 @@ function WarikanPage(props) {
               }
             >
               <h3>{warikan.title}</h3>
-
               <p>合計：{warikan.total}円</p>
               <p>人数：{warikan.people}人</p>
               <p>1人あたり：{warikan.perPerson}円</p>
