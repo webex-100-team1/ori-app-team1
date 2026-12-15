@@ -89,55 +89,57 @@ function BinaryPage() {
   };
 
   return (
-    <div className="binary">
-      <h1>2進数電卓</h1>
-      <div className="display">
-        {first === "" ? "0" : first} {operator} {second}
-      </div>
+    <div className="binary-page">
+      <div className="binary">
+        <h1>2進数電卓</h1>
+        <div className="display">
+          {first === "" ? "0" : first} {operator} {second}
+        </div>
 
-      <div className="decimal">
-        {toDecimal(first)} {operator} {toDecimal(second)}
-      </div>
+        <div className="decimal">
+          {toDecimal(first)} {operator} {toDecimal(second)}
+        </div>
 
-      <p className="message">{message}</p>
-      <div className="buttons">
-        <button className="number" onClick={() => pushNumber("0")}>
-          0
-        </button>
-        <button className="number" onClick={() => pushNumber("1")}>
-          1
-        </button>
-        <button className="operator" onClick={() => pushOperator("+")}>
-          +
-        </button>
-        <button className="operator" onClick={() => pushOperator("-")}>
-          -
-        </button>
-        <button className="operator" onClick={() => pushOperator("×")}>
-          ×
-        </button>
-        <button className="operator" onClick={() => pushOperator("÷")}>
-          ÷
-        </button>
-        <button className="operator" onClick={() => pushOperator("AND")}>
-          AND
-        </button>
-        <button className="operator" onClick={() => pushOperator("OR")}>
-          OR
-        </button>
-        <button className="operator" onClick={() => pushOperator("XOR")}>
-          XOR
-        </button>
-        <button className="clear" onClick={clear}>
-          C
-        </button>
-        <button className="equal" onClick={calculate}>
-          =
-        </button>
+        <p className="message">{message}</p>
+        <div className="buttons">
+          <button className="number" onClick={() => pushNumber("0")}>
+            0
+          </button>
+          <button className="number" onClick={() => pushNumber("1")}>
+            1
+          </button>
+          <button className="operator" onClick={() => pushOperator("+")}>
+            +
+          </button>
+          <button className="operator" onClick={() => pushOperator("-")}>
+            -
+          </button>
+          <button className="operator" onClick={() => pushOperator("×")}>
+            ×
+          </button>
+          <button className="operator" onClick={() => pushOperator("÷")}>
+            ÷
+          </button>
+          <button className="operator" onClick={() => pushOperator("AND")}>
+            AND
+          </button>
+          <button className="operator" onClick={() => pushOperator("OR")}>
+            OR
+          </button>
+          <button className="operator" onClick={() => pushOperator("XOR")}>
+            XOR
+          </button>
+          <button className="clear" onClick={clear}>
+            C
+          </button>
+          <button className="equal" onClick={calculate}>
+            =
+          </button>
+        </div>
+        <Link className="back" to="/">
+          一覧に戻る
+        </Link>
       </div>
-      <Link className="back" to="/">
-        一覧に戻る
-      </Link>
     </div>
   );
 }
