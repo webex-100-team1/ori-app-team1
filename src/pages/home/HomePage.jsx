@@ -17,25 +17,27 @@ function HomePage(props) {
   };
 
   return (
-    <div className="home">
-      <h1>電卓アプリ</h1>
+    <div className="home-page">
+      <div className="home">
+        <h1>電卓アプリ</h1>
 
-      <div className="home-user">
-        <span>{props.user.displayName}</span>
-        <Link to="/mypage">マイページ</Link>
-        <button onClick={logout}>ログアウト</button>
+        <div className="home-user">
+          <span>{props.user.displayName}</span>
+          <Link to="/mypage">マイページ</Link>
+          <button onClick={logout}>ログアウト</button>
+        </div>
+
+        <ul className="mode-list">
+          {modes.map((mode) => (
+            <li key={mode.path}>
+              <Link to={mode.path} className="mode-card">
+                <h2>{mode.name}</h2>
+                <p>{mode.text}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
-
-      <ul className="mode-list">
-        {modes.map((mode) => (
-          <li key={mode.path}>
-            <Link to={mode.path} className="mode-card">
-              <h2>{mode.name}</h2>
-              <p>{mode.text}</p>
-            </Link>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

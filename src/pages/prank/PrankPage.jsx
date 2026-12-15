@@ -140,66 +140,68 @@ function PrankPage(props) {
   };
 
   return (
-    <div className={"prank " + effect}>
-      <h1>いたずら電卓</h1>
-      <div className="display">
-        {first === "" ? "0" : first} {operator} {second}
+    <div className="prank-page">
+      <div className={"prank " + effect}>
+        <h1>いたずら電卓</h1>
+        <div className="display">
+          {first === "" ? "0" : first} {operator} {second}
+        </div>
+        <p className="message">{message}</p>
+        <div className="buttons">
+          <button className="number" onClick={() => pushNumber("7")}>
+            7
+          </button>
+          <button className="number" onClick={() => pushNumber("8")}>
+            8
+          </button>
+          <button className="number" onClick={() => pushNumber("9")}>
+            9
+          </button>
+          <button className="operator" onClick={() => pushOperator("÷")}>
+            ÷
+          </button>
+          <button className="number" onClick={() => pushNumber("4")}>
+            4
+          </button>
+          <button className="number" onClick={() => pushNumber("5")}>
+            5
+          </button>
+          <button className="number" onClick={() => pushNumber("6")}>
+            6
+          </button>
+          <button className="operator" onClick={() => pushOperator("×")}>
+            ×
+          </button>
+          <button className="number" onClick={() => pushNumber("1")}>
+            1
+          </button>
+          <button className="number" onClick={() => pushNumber("2")}>
+            2
+          </button>
+          <button className="number" onClick={() => pushNumber("3")}>
+            3
+          </button>
+          <button className="operator" onClick={() => pushOperator("-")}>
+            -
+          </button>
+          <button className="number" onClick={() => pushNumber("0")}>
+            0
+          </button>
+          <button className="clear" onClick={clear}>
+            C
+          </button>
+          <button className="equal" onClick={calculate}>
+            =
+          </button>
+          <button className="operator" onClick={() => pushOperator("+")}>
+            +
+          </button>
+        </div>
+        <Link className="back" to="/">
+          一覧に戻る
+        </Link>
+        {effect === "error" ? <div className="error-cover">💀</div> : ""}
       </div>
-      <p className="message">{message}</p>
-      <div className="buttons">
-        <button className="number" onClick={() => pushNumber("7")}>
-          7
-        </button>
-        <button className="number" onClick={() => pushNumber("8")}>
-          8
-        </button>
-        <button className="number" onClick={() => pushNumber("9")}>
-          9
-        </button>
-        <button className="operator" onClick={() => pushOperator("÷")}>
-          ÷
-        </button>
-        <button className="number" onClick={() => pushNumber("4")}>
-          4
-        </button>
-        <button className="number" onClick={() => pushNumber("5")}>
-          5
-        </button>
-        <button className="number" onClick={() => pushNumber("6")}>
-          6
-        </button>
-        <button className="operator" onClick={() => pushOperator("×")}>
-          ×
-        </button>
-        <button className="number" onClick={() => pushNumber("1")}>
-          1
-        </button>
-        <button className="number" onClick={() => pushNumber("2")}>
-          2
-        </button>
-        <button className="number" onClick={() => pushNumber("3")}>
-          3
-        </button>
-        <button className="operator" onClick={() => pushOperator("-")}>
-          -
-        </button>
-        <button className="number" onClick={() => pushNumber("0")}>
-          0
-        </button>
-        <button className="clear" onClick={clear}>
-          C
-        </button>
-        <button className="equal" onClick={calculate}>
-          =
-        </button>
-        <button className="operator" onClick={() => pushOperator("+")}>
-          +
-        </button>
-      </div>
-      <Link className="back" to="/">
-        一覧に戻る
-      </Link>
-      {effect === "error" ? <div className="error-cover">💀</div> : ""}
     </div>
   );
 }
