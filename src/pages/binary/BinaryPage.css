@@ -1,3 +1,12 @@
+.binary-page {
+  background-color: #f5fae8;
+  border: 3px solid #9acd32;
+  border-radius: 12px;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
 .binary {
   width: 100%;
   max-width: 350px;
@@ -86,7 +95,7 @@
 }
 
 .binary .buttons .equal {
-  grid-column: span 2;
+  grid-column: span 1;
   background: #f5a623;
   color: white;
 }
@@ -97,11 +106,7 @@
   color: #333333;
 }
 
-.binary-page {
-  background-color: #f5fae8;
-  border: 3px solid #9acd32;
-  border-radius: 12px;
-  min-height: 100vh;
-  padding: 24px;
-  box-sizing: border-box;
+.binary .buttons .delete {
+  background-color: #888888;
+  color: white;
 }
