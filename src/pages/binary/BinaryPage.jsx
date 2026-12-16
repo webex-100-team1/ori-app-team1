@@ -24,6 +24,27 @@ function BinaryPage() {
     }
   };
 
+  // 小数点を入力する
+  const pushPoint = () => {
+    setMessage("");
+
+    if (answered) {
+      setFirst("0.");
+      setAnswered(false);
+      return;
+    }
+
+    if (operator === "") {
+      if (!first.includes(".")) {
+        setFirst(first === "" ? "0." : first + ".");
+      }
+    } else {
+      if (!second.includes(".")) {
+        setSecond(second === "" ? "0." : second + ".");
+      }
+    }
+  };
+
   const pushOperator = (o) => {
     if (first !== "" && second === "") {
       setOperator(o);
@@ -31,20 +52,59 @@ function BinaryPage() {
     }
   };
 
+  // 2進数を10進数に変換する（小数対応）
+  const binaryToDecimal = (value) => {
+    const negative = value.startsWith("-");
+    const number = negative ? value.slice(1) : value;
+    const parts = number.split(".");
+
+    let result = parseInt(parts[0] || "0", 2);
+
+    if (parts.length === 2) {
+      for (let i = 0; i < parts[1].length; i++) {
+        result += Number(parts[1][i]) / 2 ** (i + 1);
+      }
+    }
+
+    return negative ? -result : result;
+  };
+
   const calculate = () => {
     if (first !== "" && operator !== "" && second !== "") {
-      const x = parseInt(first, 2);
-      const y = parseInt(second, 2);
+      const x = binaryToDecimal(first);
+      const y = binaryToDecimal(second);
       let result = 0;
+
+      // 論理演算は32ビット整数のみ対応
+      if (operator === "AND" || operator === "OR" || operator === "XOR") {
+        if (!Number.isInteger(x) || !Number.isInteger(y)) {
+          setMessage("論理演算は整数のみ対応しています");
+          return;
+        }
+
+        if (
+          x < -2147483648 ||
+          x > 2147483647 ||
+          y < -2147483648 ||
+          y > 2147483647
+        ) {
+          setMessage("論理演算の範囲を超えています");
+          return;
+        }
+      }
+
       if (operator === "+") {
         result = x + y;
       }
+
       if (operator === "-") {
         result = x - y;
       }
+
       if (operator === "×") {
         result = x * y;
       }
+
       if (operator === "÷") {
         if (y === 0) {
           setMessage("0では割れません");
@@ -53,17 +113,25 @@ function BinaryPage() {
           setSecond("");
           return;
         }
-        result = Math.trunc(x / y);
+
+        result = x / y;
       }
 
       if (operator === "AND") {
         result = x & y;
       }
+
       if (operator === "OR") {
         result = x | y;
       }
+
       if (operator === "XOR") {
         result = x ^ y;
+      }
+
+      if (!Number.isFinite(result)) {
+        setMessage("計算できる範囲を超えています");
+        return;
       }
 
       setFirst(result.toString(2));
@@ -105,7 +173,8 @@ function BinaryPage() {
     if (value === "") {
       return "";
     }
-    return String(parseInt(value, 2));
+
+    return String(binaryToDecimal(value));
   };
 
   return (
@@ -122,11 +191,23 @@ function BinaryPage() {
 
         <p className="message">{message}</p>
         <div className="buttons">
+          <button className="clear wide" onClick={clear}>
+            AC
+          </button>
+          <button className="delete wide" onClick={deleteOne}>
+            C
+          </button>
           <button className="number" onClick={() => pushNumber("0")}>
             0
           </button>
           <button className="number" onClick={() => pushNumber("1")}>
             1
+          </button>
+          <button className="number" onClick={pushPoint}>
+            .
+          </button>
+          <button className="equal" onClick={calculate}>
+            =
           </button>
           <button className="operator" onClick={() => pushOperator("+")}>
             +
@@ -146,17 +227,8 @@ function BinaryPage() {
           <button className="operator" onClick={() => pushOperator("OR")}>
             OR
           </button>
-          <button className="operator" onClick={() => pushOperator("XOR")}>
+          <button className="operator wide" onClick={() => pushOperator("XOR")}>
             XOR
-          </button>
-          <button className="clear wide" onClick={clear}>
-            AC
-          </button>
-          <button className="delete wide" onClick={deleteOne}>
-            C
-          </button>
-          <button className="equal" onClick={calculate}>
-            =
           </button>
         </div>
         <Link className="back" to="/">
