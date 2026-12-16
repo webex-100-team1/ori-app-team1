@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { addDoc, collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "../../firebase.js";
@@ -7,11 +7,23 @@ import "./SlotPage.css";
 function SlotPage(props) {
   const [numbers, setNumbers] = useState([1, 2, 3]);
   const [message, setMessage] = useState("");
+  // それぞれのリールが回っているか
+  const [spinning, setSpinning] = useState([false, false, false]);
 
-  // 1〜9 の整数をひとつ作る
-  const randomNumber = () => {
-    return Math.floor(Math.random() * 9) + 1;
-  };
+  // 回っているリールだけ、0.1 秒ごとに数字をひとつ進める（9 の次は 1）
+  useEffect(() => {
+    if (!spinning.includes(true)) {
+      return;
+    }
+    const id = setInterval(() => {
+      setNumbers((prev) =>
+        prev.map((number, index) =>
+          spinning[index] ? (number % 9) + 1 : number,
+        ),
+      );
+    }, 100);
+    return () => clearInterval(id);
+  }, [spinning]);
 
   // ステップ 4：実績「大当たり」を、まだ持っていなければ保存する
   const saveAchievement = async () => {
@@ -32,15 +44,27 @@ function SlotPage(props) {
     }
   };
 
+  // 3 つとも回し始める
   const spin = () => {
-    const newNumbers = [randomNumber(), randomNumber(), randomNumber()];
-    setNumbers(newNumbers);
+    setMessage("");
+    setSpinning([true, true, true]);
+  };
 
-    if (newNumbers[0] === newNumbers[1] && newNumbers[1] === newNumbers[2]) {
+  // 押したボタンの上のリールを止める
+  const stop = (reel) => {
+    const newSpinning = spinning.map((value, index) =>
+      index === reel ? false : value,
+    );
+    setSpinning(newSpinning);
+
+    // 3 つとも止まって、数字がそろっていたら大当たり
+    if (
+      !newSpinning.includes(true) &&
+      numbers[0] === numbers[1] &&
+      numbers[1] === numbers[2]
+    ) {
       setMessage("大当たり");
       saveAchievement();
-    } else {
-      setMessage("");
     }
   };
 
@@ -64,16 +88,27 @@ function SlotPage(props) {
               </span>
             ))}
           </div>
-          <button className="slot-button" onClick={spin}>
+          <button
+            className="slot-button"
+            onClick={spin}
+            disabled={spinning.includes(true)}
+          >
             回す
           </button>
         </div>
 
-        {/* 飾りの赤いボタン */}
+        {/* リールを止めるボタン */}
         <div className="slot-buttons">
-          <span className="slot-deco-button"></span>
-          <span className="slot-deco-button"></span>
-          <span className="slot-deco-button"></span>
+          {spinning.map((isSpinning, index) => (
+            <button
+              className="slot-stop-button"
+              key={index}
+              onClick={() => stop(index)}
+              disabled={!isSpinning}
+            >
+              止める
+            </button>
+          ))}
         </div>
 
         {/* 下の赤いパネル */}
