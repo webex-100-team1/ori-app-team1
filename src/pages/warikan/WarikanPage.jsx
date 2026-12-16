@@ -39,6 +39,43 @@ function WarikanPage(props) {
     }
   };
 
+  // 小数点を入力する
+  const pushPoint = () => {
+    setMessage("");
+
+    if (answered) {
+      setFirst("0.");
+      setAnswered(false);
+      return;
+    }
+
+    if (operator === "") {
+      if (!first.includes(".")) {
+        setFirst(first === "" ? "0." : first + ".");
+      }
+    } else {
+      if (!second.includes(".")) {
+        setSecond(second === "" ? "0." : second + ".");
+      }
+    }
+  };
+
+  // パーセントの計算
+  const percent = () => {
+    setMessage("");
+
+    if (operator === "" && first !== "") {
+      setFirst(String(Number(first) / 100));
+      setAnswered(true);
+    } else if (second !== "") {
+      if (operator === "+" || operator === "-") {
+        setSecond(String((Number(first) * Number(second)) / 100));
+      } else {
+        setSecond(String(Number(second) / 100));
+      }
+    }
+  };
+
   // 演算ボタン
   const pushOperator = (o) => {
     if (first !== "" && second === "") {
@@ -74,7 +111,7 @@ function WarikanPage(props) {
         result = x / y;
       }
 
-      setFirst(String(result));
+      setFirst(String(Number(result.toPrecision(15))));
       setOperator("");
       setSecond("");
       setAnswered(true);
@@ -203,11 +240,17 @@ function WarikanPage(props) {
             <p className="message">{message}</p>
 
             <div className="buttons">
-              <button className="clear wide" onClick={clear}>
+              <button className="clear" onClick={clear}>
                 AC
               </button>
-              <button className="delete wide" onClick={deleteOne}>
+              <button className="delete" onClick={deleteOne}>
                 C
+              </button>
+              <button className="operator" onClick={percent}>
+                %
+              </button>
+              <button className="operator" onClick={() => pushOperator("+")}>
+                +
               </button>
               <button className="number" onClick={() => pushNumber("7")}>
                 7
@@ -218,8 +261,8 @@ function WarikanPage(props) {
               <button className="number" onClick={() => pushNumber("9")}>
                 9
               </button>
-              <button className="operator" onClick={() => pushOperator("÷")}>
-                ÷
+              <button className="operator" onClick={() => pushOperator("-")}>
+                -
               </button>
               <button className="number" onClick={() => pushNumber("4")}>
                 4
@@ -242,17 +285,17 @@ function WarikanPage(props) {
               <button className="number" onClick={() => pushNumber("3")}>
                 3
               </button>
-              <button className="operator" onClick={() => pushOperator("-")}>
-                -
+              <button className="operator" onClick={() => pushOperator("÷")}>
+                ÷
               </button>
               <button className="number wide" onClick={() => pushNumber("0")}>
                 0
               </button>
+              <button className="number" onClick={pushPoint}>
+                .
+              </button>
               <button className="equal" onClick={calculate}>
                 =
-              </button>
-              <button className="operator" onClick={() => pushOperator("+")}>
-                +
               </button>
             </div>
           </div>
@@ -283,7 +326,6 @@ function WarikanPage(props) {
               }
             >
               <h3>{warikan.title}</h3>
-
               <p>合計：{warikan.total}円</p>
               <p>人数：{warikan.people}人</p>
               <p>1人あたり：{warikan.perPerson}円</p>
