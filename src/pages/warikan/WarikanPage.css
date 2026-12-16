@@ -1,19 +1,52 @@
+/* ページ全体の背景 */
+.warikan-page {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background: #e6f9e6 url("/bg-green.jpg") center / cover no-repeat;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* ページ全体の内容 */
+.warikan {
+  max-width: 1000px;
+  margin: 0 auto;
+  color: #333333;
+}
+
+.warikan h1 {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.warikan h2 {
+  color: #333333;
+}
+
+/* 電卓と入力欄の横並び */
+.warikan .calculator-layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 48px;
+  margin-bottom: 32px;
+}
+
+/* 電卓本体 */
 .warikan .calculator {
+  width: 100%;
   max-width: 360px;
-  margin: 40px auto;
+  margin: 0;
   padding: 20px;
   border-radius: 16px;
   background: #f2f2f2;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
 }
 
-.warikan .calculator h1 {
-  font-size: 20px;
-  text-align: center;
-  margin: 0 0 16px;
-}
-
-.warikan .display {
+/* 電卓の表示欄 */
+.warikan .calculator .display {
   font-size: 32px;
   text-align: right;
   padding: 16px;
@@ -25,7 +58,8 @@
   white-space: nowrap;
 }
 
-.warikan .message {
+/* エラーメッセージ */
+.warikan .calculator .message {
   min-height: 20px;
   margin: 8px 0;
   font-size: 14px;
@@ -33,13 +67,14 @@
   text-align: center;
 }
 
-.warikan .buttons {
+/* 電卓のボタン配置 */
+.warikan .calculator .buttons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
 }
 
-.warikan .buttons button {
+.warikan .calculator .buttons button {
   font-size: 20px;
   padding: 14px 0;
   border: none;
@@ -47,167 +82,159 @@
   cursor: pointer;
 }
 
-.warikan .buttons button:active {
+.warikan .calculator .buttons button:active {
   opacity: 0.7;
 }
 
-.warikan .buttons .number {
+/* 数字ボタン */
+.warikan .calculator .buttons .number {
   background: white;
+  color: #222;
 }
 
-.warikan .buttons .operator {
+/* 演算ボタン */
+.warikan .calculator .buttons .operator {
   background: #4a90d9;
   color: white;
 }
 
-.warikan .buttons .clear {
+/* ACボタン */
+.warikan .calculator .buttons .clear {
   background: #e06666;
   color: white;
 }
 
-.warikan .buttons .equal {
+/* Cボタン */
+.warikan .calculator .buttons .delete {
+  background: #c9c9c9;
+  color: #222;
+}
+
+/* 横2列分のボタン */
+.warikan .calculator .buttons .wide {
+  grid-column: span 2;
+}
+
+/* イコールボタン */
+.warikan .calculator .buttons .equal {
   background: #f5a623;
   color: white;
 }
 
-.warikan .back {
-  display: inline-block;
-  margin-top: 16px;
-}
-
-.warikan-input {
-  margin-top: 24px;
-  margin-bottom: 24px;
-  padding: 16px;
-  border: 1px solid #cccccc;
-  border-radius: 8px;
-  background-color: #f0f0f0;
-  color: #333333;
-}
-
-.warikan-input input {
-  width: 100%;
-  padding: 8px;
+/* 飲み会の名前と人数の入力欄 */
+.warikan .warikan-input {
+  width: 280px;
+  max-width: 100%;
+  margin: 0;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 2px solid #9acd32;
+  border-radius: 12px;
   box-sizing: border-box;
 }
 
-.warikan-input button {
+.warikan .warikan-input p {
+  margin-top: 12px;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.warikan .warikan-input input {
   width: 100%;
-  margin-top: 16px;
   padding: 10px;
-}
-
-.warikan-record {
+  font-size: 16px;
   border: 1px solid #cccccc;
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 12px;
-}
-
-.warikan-record.paid {
-  opacity: 0.5;
-}
-
-.calculator {
-  max-width: 300px;
-  margin: 0 auto;
-  padding: 16px;
-  background-color: #333333;
-  border-radius: 16px;
+  border-radius: 6px;
   box-sizing: border-box;
 }
 
-.calculator .display {
-  background-color: #eeeeee;
-  color: #222222;
-  font-size: 32px;
-  text-align: right;
-  padding: 16px;
-  border-radius: 8px;
-  overflow-wrap: anywhere;
-}
-
-.calculator .buttons {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-
-.calculator .buttons button {
+/* 割り勘するボタン */
+.warikan .warikan-input button {
   width: 100%;
-  height: 64px;
-  padding: 0;
-  font-size: 24px;
+  margin-top: 20px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #9acd32;
+  color: #333333;
   border: none;
   border-radius: 8px;
   cursor: pointer;
 }
 
-.calculator .number {
-  background-color: #eeeeee;
+/* 割り勘の記録一覧 */
+.warikan .warikan-list {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* 記録1件分 */
+.warikan .warikan-record {
+  background-color: #ffffff;
+  border: 1px solid #9acd32;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.warikan .warikan-record h3 {
+  margin: 0 0 12px;
+}
+
+.warikan .warikan-record p {
+  margin: 8px 0;
+}
+
+/* 精算済みの記録を薄く表示 */
+.warikan .warikan-record.paid {
+  opacity: 0.5;
+}
+
+/* 精算済みにするボタン */
+.warikan .pay-button {
+  background-color: #9acd32;
+  color: #333333;
+  padding: 8px 16px;
+  margin-top: 8px;
+  margin-right: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* 記録の削除ボタン */
+.warikan .delete-button {
+  background-color: #e06666;
+  color: white;
+  padding: 8px 16px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* 一覧に戻る */
+.warikan .back {
+  display: block;
+  margin-top: 24px;
+  text-align: center;
   color: #333333;
 }
 
-.calculator .operator {
-  background-color: #f59e0b;
-  color: white;
-}
+/* スマートフォンでの表示 */
+@media (max-width: 750px) {
+  .warikan-page {
+    padding: 16px;
+  }
 
-.calculator .clear {
-  background-color: #888888;
-  color: white;
-}
-
-.calculator .equal {
-  background-color: #2563eb;
-  color: white;
-}
-
-.calculator-layout {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 200px;
-  margin-bottom: 24px;
-}
-
-.calculator-layout .calculator {
-  width: 300px;
-  margin: 0;
-}
-
-.calculator-layout .warikan-input {
-  width: 280px;
-  margin: 0;
-  box-sizing: border-box;
-}
-
-@media (max-width: 650px) {
-  .calculator-layout {
+  .warikan .calculator-layout {
     flex-direction: column;
     align-items: center;
     gap: 24px;
   }
 
-  .calculator-layout .calculator,
-  .calculator-layout .warikan-input {
+  .warikan .calculator,
+  .warikan .warikan-input {
     max-width: 100%;
   }
-}
-
-.warikan {
-  background-color: transparent;
-  border: none;
-  border-radius: 12px;
-  padding: 24px;
-  box-sizing: border-box;
-}
-
-.warikan-page {
-  background-color: #f5fae8;
-  border: 3px solid #9acd32;
-  border-radius: 12px;
-  min-height: 100vh;
-  padding: 24px;
-  box-sizing: border-box;
 }
