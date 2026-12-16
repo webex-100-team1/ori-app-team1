@@ -1,23 +1,24 @@
+/* ページ全体の背景 */
 .binary-page {
-  background-color: #f5fae8;
-  border: 3px solid #9acd32;
-  border-radius: 12px;
-  min-height: 100vh;
-  padding: 24px;
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background: #e6f9e6 url("/bg-green.jpg") center / cover no-repeat;
+  padding: 20px;
   box-sizing: border-box;
 }
 
+/* 電卓本体 */
 .binary {
-  width: 100%;
-  max-width: 350px;
-  margin: 24px auto;
-  padding: 16px;
-  background-color: #f2f2f2;
-  border-radius: 12px;
-  box-sizing: border-box;
+  max-width: 360px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: #f2f2f2;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
+/* タイトル */
 .binary h1 {
   font-size: 20px;
   text-align: center;
@@ -25,6 +26,7 @@
   color: #333333;
 }
 
+/* 2進数の表示欄 */
 .binary .display {
   font-size: 32px;
   text-align: right;
@@ -37,6 +39,7 @@
   white-space: nowrap;
 }
 
+/* 10進数の表示欄 */
 .binary .decimal {
   font-size: 22px;
   font-weight: bold;
@@ -51,6 +54,7 @@
   overflow-wrap: anywhere;
 }
 
+/* エラーメッセージ */
 .binary .message {
   min-height: 20px;
   margin: 8px 0;
@@ -59,54 +63,66 @@
   text-align: center;
 }
 
+/* ボタンを4列に配置 */
 .binary .buttons {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
 }
 
+/* ボタンの共通設定 */
 .binary .buttons button {
   width: 100%;
-  height: 56px;
   font-size: 20px;
-  padding: 0;
+  padding: 14px 0;
   border: none;
   border-radius: 10px;
   cursor: pointer;
 }
 
+/* ボタンを押したとき */
 .binary .buttons button:active {
   opacity: 0.7;
 }
 
+/* 数字・小数点ボタン */
 .binary .buttons .number {
   background: white;
   color: #222;
 }
 
+/* 演算ボタン */
 .binary .buttons .operator {
   background: #4a90d9;
   color: white;
 }
 
+/* ACボタン */
 .binary .buttons .clear {
   background: #e06666;
   color: white;
 }
 
+/* Cボタン */
+.binary .buttons .delete {
+  background: #c9c9c9;
+  color: #222;
+}
+
+/* 横2列分のボタン */
+.binary .buttons .wide {
+  grid-column: span 2;
+}
+
+/* イコールボタン */
 .binary .buttons .equal {
-  grid-column: span 1;
   background: #f5a623;
   color: white;
 }
 
+/* 一覧に戻るリンク */
 .binary .back {
   display: inline-block;
   margin-top: 16px;
   color: #333333;
-}
-
-.binary .buttons .delete {
-  background-color: #888888;
-  color: white;
 }
