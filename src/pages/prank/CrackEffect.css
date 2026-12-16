@@ -17,7 +17,7 @@
 /* .prank に transform を付けると .crack が全画面に広がらなくなるので、中の要素を揺らす */
 .crack,
 .prank.grow > :not(.crack) {
-  animation: crack-shake 0.35s 1.4s linear;
+  animation: crack-shake 0.35s 0.7s linear;
 }
 
 @keyframes crack-shake {
@@ -46,8 +46,8 @@
 
 .crack-number {
   animation:
-    crack-grow 1.2s ease-in both,
-    crack-hide 0.01s 1.4s forwards;
+    crack-grow 0.6s ease-in both,
+    crack-hide 0.01s 0.7s forwards;
 }
 
 @keyframes crack-grow {
@@ -74,7 +74,7 @@
   height: 100%;
   opacity: 0;
   animation:
-    crack-show 0.01s 1.4s forwards,
+    crack-show 0.01s 0.7s forwards,
     crack-hide 0.2s 2s forwards;
 }
 

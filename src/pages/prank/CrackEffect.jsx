@@ -6,13 +6,29 @@ import "./CrackEffect.css";
 const CENTER = [50, 48];
 // 中心のまわりの点。RIM と同じ数、同じ向き（時計回り）に並べる
 const RING = [
-  [38, 35], [47, 30], [57, 33], [66, 38], [64, 50],
-  [67, 61], [56, 64], [46, 69], [37, 60], [33, 47],
+  [38, 35],
+  [47, 30],
+  [57, 33],
+  [66, 38],
+  [64, 50],
+  [67, 61],
+  [56, 64],
+  [46, 69],
+  [37, 60],
+  [33, 47],
 ];
 // 画面のふちの点。四隅を必ず入れる
 const RIM = [
-  [0, 0], [36, 0], [68, 0], [100, 0], [100, 44],
-  [100, 100], [62, 100], [30, 100], [0, 100], [0, 52],
+  [0, 0],
+  [36, 0],
+  [68, 0],
+  [100, 0],
+  [100, 44],
+  [100, 100],
+  [62, 100],
+  [30, 100],
+  [0, 100],
+  [0, 52],
 ];
 
 // 点をつないで、ガラスの破片の形を作る
@@ -60,7 +76,7 @@ function CrackEffect(props) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
-    return playCrackSound(1.4);
+    return playCrackSound(0.7);
   }, []);
 
   // 桁が多いほど文字を小さくして、画面に収める
@@ -78,7 +94,7 @@ function CrackEffect(props) {
             clipPath: toClipPath(points),
             transformOrigin: points[1][0] + "% " + points[1][1] + "%",
             // 破片ごとに、落ち始める時間と回る向きを変える
-            animationDelay: "1.4s, " + (2 + (i % 5) * 0.06) + "s",
+            animationDelay: "0.7s, " + (2 + (i % 5) * 0.06) + "s",
             "--turn": (i % 2 === 0 ? 1 : -1) * (6 + (i % 4) * 5) + "deg",
           }}
         >
@@ -86,7 +102,11 @@ function CrackEffect(props) {
         </div>
       ))}
 
-      <svg className="crack-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <svg
+        className="crack-lines"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+      >
         {PIECES.map((points, i) => (
           <polygon key={i} points={points.join(" ")} />
         ))}
