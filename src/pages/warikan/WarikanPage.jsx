@@ -243,75 +243,57 @@ function WarikanPage(props) {
               <button className="clear" onClick={clear}>
                 AC
               </button>
-
               <button className="delete" onClick={deleteOne}>
                 C
               </button>
-
               <button className="operator" onClick={percent}>
                 %
               </button>
-
-              <button className="operator" onClick={() => pushOperator("÷")}>
-                ÷
-              </button>
-
-              <button className="number" onClick={() => pushNumber("7")}>
-                7
-              </button>
-
-              <button className="number" onClick={() => pushNumber("8")}>
-                8
-              </button>
-
-              <button className="number" onClick={() => pushNumber("9")}>
-                9
-              </button>
-
-              <button className="operator" onClick={() => pushOperator("×")}>
-                ×
-              </button>
-
-              <button className="number" onClick={() => pushNumber("4")}>
-                4
-              </button>
-
-              <button className="number" onClick={() => pushNumber("5")}>
-                5
-              </button>
-
-              <button className="number" onClick={() => pushNumber("6")}>
-                6
-              </button>
-
-              <button className="operator" onClick={() => pushOperator("-")}>
-                -
-              </button>
-
-              <button className="number" onClick={() => pushNumber("1")}>
-                1
-              </button>
-
-              <button className="number" onClick={() => pushNumber("2")}>
-                2
-              </button>
-
-              <button className="number" onClick={() => pushNumber("3")}>
-                3
-              </button>
-
               <button className="operator" onClick={() => pushOperator("+")}>
                 +
               </button>
-
+              <button className="number" onClick={() => pushNumber("7")}>
+                7
+              </button>
+              <button className="number" onClick={() => pushNumber("8")}>
+                8
+              </button>
+              <button className="number" onClick={() => pushNumber("9")}>
+                9
+              </button>
+              <button className="operator" onClick={() => pushOperator("-")}>
+                -
+              </button>
+              <button className="number" onClick={() => pushNumber("4")}>
+                4
+              </button>
+              <button className="number" onClick={() => pushNumber("5")}>
+                5
+              </button>
+              <button className="number" onClick={() => pushNumber("6")}>
+                6
+              </button>
+              <button className="operator" onClick={() => pushOperator("×")}>
+                ×
+              </button>
+              <button className="number" onClick={() => pushNumber("1")}>
+                1
+              </button>
+              <button className="number" onClick={() => pushNumber("2")}>
+                2
+              </button>
+              <button className="number" onClick={() => pushNumber("3")}>
+                3
+              </button>
+              <button className="operator" onClick={() => pushOperator("÷")}>
+                ÷
+              </button>
               <button className="number wide" onClick={() => pushNumber("0")}>
                 0
               </button>
-
               <button className="number" onClick={pushPoint}>
                 .
               </button>
-
               <button className="equal" onClick={calculate}>
                 =
               </button>
