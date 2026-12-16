@@ -89,7 +89,13 @@ function BinaryPage() {
     } else if (operator !== "") {
       setOperator("");
     } else if (first !== "") {
-      setFirst(first.slice(0, -1));
+      const newFirst = first.slice(0, -1);
+
+      if (newFirst === "-") {
+        setFirst("");
+      } else {
+        setFirst(newFirst);
+      }
     }
 
     setAnswered(false);
