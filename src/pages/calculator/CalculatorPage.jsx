@@ -7,6 +7,7 @@ function CalculatorPage() {
   const [operator, setOperator] = useState("");
   const [second, setSecond] = useState("");
   const [message, setMessage] = useState("");
+  // = で答えを出した直後かどうか。直後に数字を押したら、新しい計算として始める
   const [answered, setAnswered] = useState(false);
 
   // 数字を入力する
@@ -52,13 +53,15 @@ function CalculatorPage() {
     setMessage("");
 
     if (operator === "" && first !== "") {
-      setFirst(String(Number(first) / 100));
+      setFirst(String(Number((Number(first) / 100).toPrecision(15))));
       setAnswered(true);
     } else if (second !== "") {
       if (operator === "+" || operator === "-") {
-        setSecond(String((Number(first) * Number(second)) / 100));
+        setSecond(
+          String(Number(((Number(first) * Number(second)) / 100).toPrecision(15))),
+        );
       } else {
-        setSecond(String(Number(second) / 100));
+        setSecond(String(Number((Number(second) / 100).toPrecision(15))));
       }
     }
   };
@@ -118,6 +121,7 @@ function CalculatorPage() {
     setAnswered(false);
   };
 
+  // C：1 つだけ消す。答えが出た直後は消す対象がないので、全部消す
   const deleteOne = () => {
     setMessage("");
     if (answered) {
