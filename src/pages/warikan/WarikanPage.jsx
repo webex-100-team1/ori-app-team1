@@ -65,13 +65,15 @@ function WarikanPage(props) {
     setMessage("");
 
     if (operator === "" && first !== "") {
-      setFirst(String(Number(first) / 100));
+      setFirst(String(Number((Number(first) / 100).toPrecision(15))));
       setAnswered(true);
     } else if (second !== "") {
       if (operator === "+" || operator === "-") {
-        setSecond(String((Number(first) * Number(second)) / 100));
+        setSecond(
+          String(Number(((Number(first) * Number(second)) / 100).toPrecision(15))),
+        );
       } else {
-        setSecond(String(Number(second) / 100));
+        setSecond(String(Number((Number(second) / 100).toPrecision(15))));
       }
     }
   };

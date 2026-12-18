@@ -1,3 +1,4 @@
+/* ページ全体の背景 */
 .normal-page {
   position: fixed;
   inset: 0;
@@ -5,6 +6,7 @@
   background: #e6f9e6 url("/bg-green.jpg") center / cover no-repeat;
 }
 
+/* 電卓本体 */
 .normal-calculator {
   max-width: 360px;
   margin: 40px auto;
@@ -20,6 +22,7 @@
   margin: 0 0 16px;
 }
 
+/* 計算結果の表示欄 */
 .normal-calculator .normal-display {
   font-size: 32px;
   text-align: right;
@@ -32,6 +35,7 @@
   white-space: nowrap;
 }
 
+/* エラーメッセージ */
 .normal-calculator .normal-message {
   min-height: 20px;
   margin: 8px 0;
@@ -40,6 +44,7 @@
   text-align: center;
 }
 
+/* ボタンの配置 */
 .normal-calculator .normal-buttons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -58,35 +63,42 @@
   opacity: 0.7;
 }
 
+/* 数字・小数点ボタン */
 .normal-calculator .normal-buttons .number {
   background: white;
   color: #222;
 }
 
+/* 演算・パーセントボタン */
 .normal-calculator .normal-buttons .operator {
   background: #4a90d9;
   color: white;
 }
 
+/* ACボタン */
 .normal-calculator .normal-buttons .clear {
   background: #e06666;
   color: white;
 }
 
+/* Cボタン */
 .normal-calculator .normal-buttons .delete {
   background: #c9c9c9;
   color: #222;
 }
 
+/* 横2列分のボタン */
 .normal-calculator .normal-buttons .wide {
   grid-column: span 2;
 }
 
+/* イコールボタン */
 .normal-calculator .normal-buttons .equal {
   background: #f5a623;
   color: white;
 }
 
+/* 一覧に戻る */
 .normal-calculator .normal-back {
   display: inline-block;
   margin-top: 16px;
