@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner() {
+      return signedIn() && resource.data.uid == request.auth.uid;
+    }
+    function createsOwn() {
+      return signedIn() && request.resource.data.uid == request.auth.uid;
+    }
+
+    // 実績：自分のものだけ読める・作れる。作ったあとは直さない
+    match /achievements/{id} {
+      allow read: if isOwner();
+      allow create: if createsOwn();
+    }
+
+    // 割り勘：自分のものだけ読む・作る・直す・消す。uid は書き換えさせない
+    match /warikans/{id} {
+      allow read, delete: if isOwner();
+      allow create: if createsOwn();
+      allow update: if isOwner() && request.resource.data.uid == resource.data.uid;
+    }
+  }
+}

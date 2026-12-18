@@ -9,6 +9,8 @@ import MyPage from "./pages/mypage/MyPage.jsx";
 import WarikanPage from "./pages/warikan/WarikanPage.jsx";
 import PrankPage from "./pages/prank/PrankPage.jsx";
 import SlotPage from "./pages/slot/SlotPage.jsx";
+import ScientificPage from "./pages/scientific/ScientificPage.jsx";
+import BinaryPage from "./pages/binary/BinaryPage.jsx";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -39,6 +41,8 @@ function App() {
         <Route path="/warikan" element={<WarikanPage user={user} />} />
         <Route path="/prank" element={<PrankPage user={user} />} />
         <Route path="/slot" element={<SlotPage user={user} />} />
+        <Route path="/scientific" element={<ScientificPage />} />
+        <Route path="/binary" element={<BinaryPage />} />
       </Routes>
     </BrowserRouter>
   );

@@ -118,11 +118,8 @@ function CalculatorPage() {
     setAnswered(false);
   };
 
-  // C：1文字削除
-  // 答えが出た直後は全消去する
   const deleteOne = () => {
     setMessage("");
-
     if (answered) {
       clear();
     } else if (second !== "") {
@@ -184,7 +181,6 @@ function CalculatorPage() {
           <button className="operator" onClick={() => pushOperator("×")}>
             ×
           </button>
-
           <button className="number" onClick={() => pushNumber("1")}>
             1
           </button>

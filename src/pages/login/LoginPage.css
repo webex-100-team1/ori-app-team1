@@ -1,0 +1,62 @@
+.login-page {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background: #e6f9e6 url("/bg-green.jpg") center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-content {
+  width: 100%;
+  max-width: 400px;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.login-icon {
+  width: 200px;
+  height: auto;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.18));
+}
+
+.login-title {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 800;
+  color: #2a3a5a;
+}
+
+.login-button {
+  width: 100%;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 20px;
+  color: #3b4a66;
+  background: white;
+  border: 2px solid #d5e3d9;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background: #f7fbf8;
+}
+
+.login-button:active {
+  opacity: 0.8;
+}
+
+.login-google {
+  width: 28px;
+  height: 28px;
+}
